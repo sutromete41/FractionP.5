@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F97316">
+<meta name="description" content="สื่อการสอนเรื่องเศษส่วน ชั้นประถมศึกษาปีที่ 5 แบบ Interactive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="เศษส่วน ป.5">
+<title>เศษส่วน ป.5 | สื่อการสอนคณิตศาสตร์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Mitr:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- TOP NAV -->
+<div class="topbar">
+  <button class="tb on" onclick="go('home',this)">🏠 ภาพรวม</button>
+  <button class="tb" onclick="go('concept',this)">📖 ความหมาย</button>
+  <button class="tb" onclick="go('types',this)">🗂️ ประเภท</button>
+  <button class="tb" onclick="go('equiv',this)">🔗 เศษส่วนเท่ากัน ★</button>
+  <button class="tb" onclick="go('gcdlcm',this)">🔢 ห.ร.ม. และ ค.ร.น.</button>
+  <button class="tb" onclick="go('compare',this)">⚖️ เปรียบเทียบ</button>
+  <button class="tb" onclick="go('add',this)">➕ บวก-ลบ</button>
+  <button class="tb" onclick="go('mul',this)">✖️ คูณ-หาร</button>
+  <button class="tb" onclick="go('fofn',this)">🍕 เศษส่วนของจำนวน</button>
+  <button class="tb" onclick="go('numline',this)">📏 เส้นจำนวน</button>
+  <button class="tb" onclick="go('builder',this)">🎮 เล่น</button>
+  <button class="tb" onclick="go('practice',this)">📝 ฝึกโจทย์</button>
+  <button class="tb" onclick="go('quiz',this)">🏆 ทดสอบ</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pill">👩‍🏫 สื่อการสอนสำหรับครู • คณิตศาสตร์ ป.5</div>
+  <h1>เรื่อง <em>เศษส่วน</em></h1>
+  <p class="hero-sub">ฉบับสมบูรณ์ • ครบทุกหัวข้อ • ภาพประกอบ • ตัวอย่างทีละขั้น • แบบฝึกหัด Interactive</p>
+  <div class="hero-tags">
+    <span class="htag" style="background:rgba(249,115,22,.18);color:#FB923C;">🍕 ตัวอย่างชีวิตจริง</span>
+    <span class="htag" style="background:rgba(13,148,136,.18);color:#2DD4BF;">📊 แถบ + วงกลม + เส้น</span>
+    <span class="htag" style="background:rgba(37,99,235,.18);color:#60A5FA;">🎮 Interactive</span>
+    <span class="htag" style="background:rgba(124,58,237,.18);color:#A78BFA;">✏️ พิมพ์ตอบ + ลากวาง</span>
+    <span class="htag" style="background:rgba(22,163,74,.18);color:#4ADE80;">🏆 แบบทดสอบ 20 ข้อ</span>
+  </div>
+</div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="sec on" id="sec-home">
+  <div class="sh"><h2>🏠 ภาพรวมบทเรียน</h2><p>คลิกหัวข้อด้านล่างเพื่อเริ่มสอน</p><div class="sh-line"></div></div>
+
+  <div class="tg">
+    <div class="tc" onclick="goById('concept')"><div class="icon">📖</div><h4>ความหมายเศษส่วน</h4><small>เศษ ส่วน นิยาม</small></div>
+    <div class="tc" onclick="goById('types')"><div class="icon">🗂️</div><h4>ประเภทเศษส่วน</h4><small>แท้ / เกิน / คละ</small></div>
+    <div class="tc" onclick="goById('equiv')"><div class="icon">🔗</div><h4>เศษส่วนที่เท่ากัน</h4><small>ห.ร.ม., ค.ร.น.</small></div>
+    <div class="tc" onclick="goById('gcdlcm')" style="border-color:#FDE68A;background:linear-gradient(135deg,#FEFCE8,#fff);"><div class="icon">🔢</div><h4>ห.ร.ม. และ ค.ร.น.</h4><small>วิธีหาละเอียด ตัวอย่างเพียบ</small></div>
+    <div class="tc" onclick="goById('compare')"><div class="icon">⚖️</div><h4>เปรียบเทียบ</h4><small>3 กรณี + เรียงลำดับ</small></div>
+    <div class="tc" onclick="goById('add')"><div class="icon">➕</div><h4>บวก-ลบ</h4><small>ส่วนเท่า & ต่าง + คละ</small></div>
+    <div class="tc" onclick="goById('mul')"><div class="icon">✖️</div><h4>คูณ-หาร</h4><small>กฎ + ตัดออก</small></div>
+    <div class="tc" onclick="goById('fofn')"><div class="icon">🍕</div><h4>เศษส่วนของจำนวน</h4><small>¾ ของ 20 = ?</small></div>
+    <div class="tc" onclick="goById('numline')"><div class="icon">📏</div><h4>เส้นจำนวน</h4><small>ตำแหน่งบนเส้น</small></div>
+    <div class="tc" onclick="goById('builder')"><div class="icon">🎮</div><h4>เล่นกับเศษส่วน</h4><small>Slider Interactive</small></div>
+    <div class="tc" onclick="goById('practice')"><div class="icon">📝</div><h4>ฝึกทำโจทย์</h4><small>พิมพ์ตอบ + ลากวาง</small></div>
+    <div class="tc" onclick="goById('quiz')"><div class="icon">🏆</div><h4>แบบทดสอบ 20 ข้อ</h4><small>พร้อมเฉลยอธิบาย</small></div>
+  </div>
+
+  <div class="card dk" style="margin-top:20px;">
+    <h3>🎯 ผลการเรียนรู้ที่คาดหวัง (ป.5)</h3>
+    <div style="display:grid;gap:8px;margin-top:10px;">
+      <div style="display:flex;gap:10px;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">✓</span><span>อ่าน เขียน แสดงความหมายของเศษส่วนได้</span></div>
+      <div style="display:flex;gap:10px;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">✓</span><span>จำแนกประเภทเศษส่วน (แท้ เกิน จำนวนคละ) และแปลงระหว่างกันได้</span></div>
+      <div style="display:flex;gap:10px;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">✓</span><span>หาเศษส่วนที่เท่ากัน และทำเศษส่วนอย่างต่ำได้</span></div>
+      <div style="display:flex;gap:10px;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">✓</span><span>เปรียบเทียบและเรียงลำดับเศษส่วนและจำนวนคละได้</span></div>
+      <div style="display:flex;gap:10px;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">✓</span><span>บวก ลบ คูณ หารเศษส่วนและจำนวนคละได้</span></div>
+      <div style="display:flex;gap:10px;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">✓</span><span>หาเศษส่วนของจำนวนได้</span></div>
+      <div style="display:flex;gap:10px;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">✓</span><span>แก้โจทย์ปัญหาในชีวิตจริงที่เกี่ยวกับเศษส่วนได้</span></div>
+    </div>
+  </div>
+
+  <div class="teacher-box">
+    <h4>👩‍🏫 คำแนะนำสำหรับครู</h4>
+    <ul>
+      <li>แนะนำให้เริ่มจากหัวข้อ "ความหมาย" และใช้ภาพพิซซ่าหรือวัตถุจริงเพื่อสร้าง Concrete Understanding ก่อน</li>
+      <li>ใช้แถบสีและวงกลม (Pictorial) ควบคู่กับตัวเลข (Abstract) ทุกครั้ง</li>
+      <li>หัวข้อ "เส้นจำนวน" เหมาะใช้ประกอบการสอนเปรียบเทียบเศษส่วน</li>
+      <li>แบบฝึกหัด "พิมพ์ตอบ" และ "ลากวาง" ใช้ฉายบนจอขนาดใหญ่ให้นักเรียนมาทดลองได้เลย</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ CONCEPT ══════════════ -->
+<div class="sec" id="sec-concept">
+  <div class="sh"><h2>📖 ความหมายของเศษส่วน</h2><p>สร้างความเข้าใจจากสิ่งของในชีวิตจริงก่อนเข้าสู่สัญลักษณ์ทางคณิตศาสตร์</p><div class="sh-line"></div></div>
+
+  <div class="card dk">
+    <h3>💡 นิยาม</h3>
+    <p style="font-size:15px;line-height:1.9;"><strong style="color:#FB923C;">เศษส่วน (Fraction)</strong> คือตัวเลขที่แสดง<em>ส่วนหนึ่ง</em>ของสิ่งทั้งหมด เมื่อสิ่งนั้นถูก<strong style="color:#2DD4BF;">แบ่งออกเป็นส่วนเท่า ๆ กัน</strong></p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:40px;margin:28px 0;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="display:inline-flex;flex-direction:column;align-items:center;font-family:'Mitr',sans-serif;font-weight:700;line-height:1;">
+          <div style="font-size:60px;color:#FB923C;border-bottom:5px solid #FB923C;padding:0 14px 8px;min-width:80px;text-align:center;">3</div>
+          <div style="font-size:60px;color:#2DD4BF;padding:8px 14px 0;min-width:80px;text-align:center;">4</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:#FB923C;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0;">3</div>
+          <div><div style="font-weight:700;color:#FB923C;">เศษ (Numerator)</div><div style="font-size:12.5px;color:rgba(255,255,255,.6);">จำนวนส่วนที่สนใจ / นับ</div></div>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,.1);"></div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:#2DD4BF;display:flex;align-items:center;justify-content:center;color:#134E4A;font-weight:700;font-size:16px;flex-shrink:0;">4</div>
+          <div><div style="font-weight:700;color:#2DD4BF;">ส่วน (Denominator)</div><div style="font-size:12.5px;color:rgba(255,255,255,.6);">จำนวนส่วนทั้งหมดที่แบ่ง</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="info ior" style="background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.3);">
+      <div class="ico">📣</div>
+      <div class="txt" style="color:rgba(255,255,255,.78);"><h4 style="color:#FB923C;">วิธีอ่าน</h4>อ่านเศษก่อน ตามด้วยส่วน → ³⁄₄ อ่านว่า <strong style="color:#FB923C;">"สามส่วนสี่"</strong></div>
+    </div>
+  </div>
+
+  <!-- Pizza example -->
+  <div class="card or">
+    <h3>🍕 ตัวอย่าง — พิซซ่า 8 ชิ้น กิน 3 ชิ้น</h3>
+    <div style="display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;margin:16px 0;">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="68" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+        <line x1="75" y1="75" x2="75" y2="7" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="75" y1="75" x2="123" y2="27" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="75" y1="75" x2="143" y2="75" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="75" y1="75" x2="123" y2="123" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="75" y1="75" x2="75" y2="143" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="75" y1="75" x2="27" y2="123" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="75" y1="75" x2="7" y2="75" stroke="#D97706" stroke-width="1.5"/>
+        <line x1="75" y1="75" x2="27" y2="27" stroke="#D97706" stroke-width="1.5"/>
+        <path d="M75,75 L75,7 A68,68,0,0,1,123,27 Z" fill="#F97316" opacity=".9"/>
+        <path d="M75,75 L123,27 A68,68,0,0,1,143,75 Z" fill="#F97316" opacity=".9"/>
+        <path d="M75,75 L143,75 A68,68,0,0,1,123,123 Z" fill="#F97316" opacity=".9"/>
+        <circle cx="92" cy="42" r="4.5" fill="#DC2626"/>
+        <circle cx="118" cy="68" r="4.5" fill="#DC2626"/>
+        <circle cx="112" cy="99" r="4.5" fill="#DC2626"/>
+        <circle cx="82" cy="26" r="3.5" fill="#86EFAC"/>
+        <circle cx="75" cy="75" r="9" fill="#D97706"/>
+      </svg>
+      <div style="text-align:center;">
+        <div class="f lg" style="color:var(--or);"><div class="n" style="border-color:var(--or);">3</div><div class="d" style="color:var(--tl);">8</div></div>
+        <p style="font-family:'Mitr',sans-serif;font-weight:600;margin-top:10px;font-size:15px;">สามส่วนแปด</p>
+        <p style="font-size:13px;color:var(--mu);">กิน 3 ชิ้น จากทั้งหมด 8 ชิ้น</p>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="bar-lbl">แสดงด้วยแถบ — ³⁄₈</div>
+      <div class="bar-track">
+        <div class="seg" style="background:var(--or);">1</div><div class="seg" style="background:var(--or);">2</div><div class="seg" style="background:var(--or);">3</div>
+        <div class="seg e">4</div><div class="seg e">5</div><div class="seg e">6</div><div class="seg e">7</div><div class="seg e">8</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- More examples -->
+  <div class="g2">
+    <div class="card bl">
+      <h3>🍫 ช็อคโกแลต</h3>
+      <p style="margin-bottom:12px;">1 แท่ง แบ่ง <strong>6 ช่อง</strong> กิน <strong>2 ช่อง</strong></p>
+      <div style="display:flex;gap:4px;margin-bottom:12px;">
+        <div style="width:28px;height:44px;background:#92400E;border-radius:4px;"></div>
+        <div style="width:28px;height:44px;background:#92400E;border-radius:4px;"></div>
+        <div style="width:28px;height:44px;background:#D1D5DB;border-radius:4px;"></div>
+        <div style="width:28px;height:44px;background:#D1D5DB;border-radius:4px;"></div>
+        <div style="width:28px;height:44px;background:#D1D5DB;border-radius:4px;"></div>
+        <div style="width:28px;height:44px;background:#D1D5DB;border-radius:4px;"></div>
+      </div>
+      <div style="font-family:'Mitr',sans-serif;font-size:20px;font-weight:700;color:var(--bl);display:flex;align-items:center;gap:8px;">กิน = <span class="f sm" style="color:var(--bl);"><span class="n" style="border-color:var(--bl);">2</span><span class="d">6</span></span></div>
+    </div>
+    <div class="card gr">
+      <h3>🍎 แอปเปิ้ล</h3>
+      <p style="margin-bottom:12px;">ทั้งหมด <strong>5 ลูก</strong> เป็นแดง <strong>3 ลูก</strong></p>
+      <div style="font-size:28px;margin-bottom:12px;">🍎🍎🍎<span style="filter:grayscale(1);">🍎🍎</span></div>
+      <div style="font-family:'Mitr',sans-serif;font-size:20px;font-weight:700;color:var(--gr);display:flex;align-items:center;gap:8px;">แดง = <span class="f sm" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">3</span><span class="d">5</span></span></div>
+    </div>
+  </div>
+
+  <!-- Reading table -->
+  <div class="card">
+    <h3>📋 ตารางการอ่านเศษส่วน</h3>
+    <table class="tbl">
+      <tr><th>เศษส่วน</th><th>อ่านว่า</th><th>ความหมาย</th></tr>
+      <tr><td style="font-family:'Mitr',sans-serif;font-weight:700;color:var(--or);font-size:16px;">¼</td><td>หนึ่งส่วนสี่</td><td>แบ่ง 4 ส่วน เอา 1 ส่วน</td></tr>
+      <tr><td style="font-family:'Mitr',sans-serif;font-weight:700;color:var(--or);font-size:16px;">½</td><td>หนึ่งส่วนสอง (ครึ่งหนึ่ง)</td><td>แบ่ง 2 ส่วน เอา 1 ส่วน</td></tr>
+      <tr><td style="font-family:'Mitr',sans-serif;font-weight:700;color:var(--or);font-size:16px;">³⁄₄</td><td>สามส่วนสี่</td><td>แบ่ง 4 ส่วน เอา 3 ส่วน</td></tr>
+      <tr><td style="font-family:'Mitr',sans-serif;font-weight:700;color:var(--or);font-size:16px;">²⁄₅</td><td>สองส่วนห้า</td><td>แบ่ง 5 ส่วน เอา 2 ส่วน</td></tr>
+      <tr><td style="font-family:'Mitr',sans-serif;font-weight:700;color:var(--or);font-size:16px;">⁷⁄₁₀</td><td>เจ็ดส่วนสิบ</td><td>แบ่ง 10 ส่วน เอา 7 ส่วน</td></tr>
+    </table>
+  </div>
+
+  <div class="info ire"><div class="ico">⚠️</div><div class="txt"><h4>ข้อควรระวัง!</h4>ส่วน (ตัวล่าง) ต้องไม่เป็น 0 เพราะแบ่งอะไรออกเป็น 0 ส่วนไม่ได้ → ³⁄₀ ไม่มีความหมาย</div></div>
+
+  <div class="teacher-box">
+    <h4>👩‍🏫 เทคนิคสำหรับครู</h4>
+    <ul>
+      <li>เริ่มด้วยของจริง เช่น พิซซ่า เค้ก ผลไม้ ให้นักเรียนแบ่งจริงก่อนเรียนสัญลักษณ์</li>
+      <li>ย้ำว่า "ต้องแบ่งเท่า ๆ กัน" เสมอ — ½ ต่างจากการแบ่งไม่เท่ากัน</li>
+      <li>ฝึกอ่านออกเสียงทุกครั้งที่เห็นเศษส่วน</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ TYPES ══════════════ -->
+<div class="sec" id="sec-types">
+  <div class="sh"><h2>🗂️ ประเภทของเศษส่วน</h2><p>3 ประเภทหลัก พร้อมวิธีแปลงและตัวอย่างละเอียด</p><div class="sh-line"></div></div>
+
+  <div class="tk3">
+    <div class="tk proper"><h4>🔵 เศษส่วนแท้</h4><div class="ex">³⁄₄</div><small>เศษ <strong>&lt;</strong> ส่วน<br>ค่า &lt; 1</small></div>
+    <div class="tk improper"><h4>🟠 เศษเกิน</h4><div class="ex">⁵⁄₃</div><small>เศษ <strong>≥</strong> ส่วน<br>ค่า ≥ 1</small></div>
+    <div class="tk mixed"><h4>🟣 จำนวนคละ</h4><div class="ex">1²⁄₃</div><small>จำนวนเต็ม + เศษส่วนแท้<br>ค่า > 1</small></div>
+  </div>
+  <hr>
+
+  <!-- Proper -->
+  <div class="card bl">
+    <div class="bdg bl" style="margin-bottom:8px;">ประเภทที่ 1</div>
+    <h3>🔵 เศษส่วนแท้ (Proper Fraction)</h3>
+    <p>เศษน้อยกว่าส่วน → ค่าน้อยกว่า 1 เสมอ</p>
+    <div class="fmla"><div class="ftit">เงื่อนไข</div><div class="feq"><span class="or">เศษ</span> &lt; <span class="te">ส่วน</span></div></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;">
+      <div style="text-align:center;"><div class="f lg" style="color:var(--bl);"><div class="n" style="border-color:var(--bl);">1</div><div class="d">4</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">หนึ่งส่วนสี่</p></div>
+      <div style="text-align:center;"><div class="f lg" style="color:var(--bl);"><div class="n" style="border-color:var(--bl);">3</div><div class="d">5</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">สามส่วนห้า</p></div>
+      <div style="text-align:center;"><div class="f lg" style="color:var(--bl);"><div class="n" style="border-color:var(--bl);">7</div><div class="d">8</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">เจ็ดส่วนแปด</p></div>
+      <div style="text-align:center;"><div class="f lg" style="color:var(--bl);"><div class="n" style="border-color:var(--bl);">11</div><div class="d">12</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">สิบเอ็ดส่วนสิบสอง</p></div>
+    </div>
+    <div class="bar"><div class="bar-lbl">³⁄₄ บนแถบ</div>
+    <div class="bar-track"><div class="seg" style="background:var(--bl);">1</div><div class="seg" style="background:var(--bl);">2</div><div class="seg" style="background:var(--bl);">3</div><div class="seg e">4</div></div></div>
+  </div>
+
+  <!-- Improper -->
+  <div class="card or">
+    <div class="bdg or" style="margin-bottom:8px;">ประเภทที่ 2</div>
+    <h3>🟠 เศษเกิน (Improper Fraction)</h3>
+    <p>เศษมากกว่าหรือเท่ากับส่วน → ค่ามากกว่าหรือเท่ากับ 1</p>
+    <div class="fmla"><div class="ftit">เงื่อนไข</div><div class="feq"><span class="or">เศษ</span> ≥ <span class="te">ส่วน</span></div></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;">
+      <div style="text-align:center;"><div class="f lg" style="color:var(--or);"><div class="n" style="border-color:var(--or);">4</div><div class="d">4</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">= 1 พอดี</p></div>
+      <div style="text-align:center;"><div class="f lg" style="color:var(--or);"><div class="n" style="border-color:var(--or);">5</div><div class="d">4</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">= 1¼</p></div>
+      <div style="text-align:center;"><div class="f lg" style="color:var(--or);"><div class="n" style="border-color:var(--or);">7</div><div class="d">3</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">= 2⅓</p></div>
+      <div style="text-align:center;"><div class="f lg" style="color:var(--or);"><div class="n" style="border-color:var(--or);">11</div><div class="d">4</div></div><p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:6px;">= 2¾</p></div>
+    </div>
+  </div>
+
+  <!-- Mixed -->
+  <div class="card pu">
+    <div class="bdg pu" style="margin-bottom:8px;">ประเภทที่ 3</div>
+    <h3>🟣 จำนวนคละ (Mixed Number)</h3>
+    <p>ประกอบจากจำนวนเต็ม + เศษส่วนแท้</p>
+    <div style="text-align:center;padding:20px;">
+      <div style="font-family:'Mitr',sans-serif;font-size:52px;font-weight:700;color:var(--pu);display:inline-flex;align-items:center;gap:4px;">2<div class="f md" style="color:var(--pu);"><div class="n" style="border-color:var(--pu);font-size:28px;">3</div><div class="d" style="font-size:28px;">5</div></div></div>
+      <p style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;color:var(--pu);margin-top:6px;">สองและสามส่วนห้า</p>
+    </div>
+  </div>
+
+  <hr>
+  <h3 style="font-family:'Mitr',sans-serif;font-size:19px;margin-bottom:16px;">🔄 การแปลงระหว่างเศษเกิน ↔ จำนวนคละ</h3>
+
+  <div class="g2">
+    <div class="card gr">
+      <h3>เศษเกิน → จำนวนคละ</h3>
+      <div class="wex"><div class="wex-t">ตัวอย่าง: ⁷⁄₃</div></div>
+      <div class="step"><div class="snum">1</div><div class="sbody"><h4>หารเศษด้วยส่วน</h4><p><code>7 ÷ 3 = 2</code> เศษ 1</p></div></div>
+      <div class="step"><div class="snum">2</div><div class="sbody"><h4>ผลหาร = จำนวนเต็ม</h4><p>จำนวนเต็ม = <code>2</code></p></div></div>
+      <div class="step"><div class="snum">3</div><div class="sbody"><h4>เศษที่เหลือ / ส่วนเดิม</h4><p>เศษที่เหลือ = <code>1</code>, ส่วน = <code>3</code></p></div></div>
+      <div class="opbox"><span class="f sm" style="color:var(--or);"><span class="n" style="border-color:var(--or);">7</span><span class="d">3</span></span><span class="op">=</span><span style="color:var(--tl);font-family:'Mitr',sans-serif;font-size:26px;font-weight:700;">2<span class="f xs" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">1</span><span class="d">3</span></span></span></div>
+    </div>
+    <div class="card or">
+      <h3>จำนวนคละ → เศษเกิน</h3>
+      <div class="wex"><div class="wex-t">ตัวอย่าง: 3²⁄₅</div></div>
+      <div class="step"><div class="snum">1</div><div class="sbody"><h4>คูณจำนวนเต็ม × ส่วน</h4><p><code>3 × 5 = 15</code></p></div></div>
+      <div class="step"><div class="snum">2</div><div class="sbody"><h4>บวกเศษ</h4><p><code>15 + 2 = 17</code></p></div></div>
+      <div class="step"><div class="snum">3</div><div class="sbody"><h4>ส่วนยังคงเดิม</h4><p>ส่วน = <code>5</code></p></div></div>
+      <div class="opbox"><span style="color:var(--or);font-family:'Mitr',sans-serif;font-size:26px;font-weight:700;">3<span class="f xs" style="color:var(--or);"><span class="n" style="border-color:var(--or);">2</span><span class="d">5</span></span></span><span class="op">=</span><span class="f sm" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">17</span><span class="d">5</span></span></div>
+    </div>
+  </div>
+
+  <!-- Simplify -->
+  <div class="card tl">
+    <h3>✂️ การทำเศษส่วนอย่างต่ำ</h3>
+    <p>หาร เศษ และส่วน ด้วย <strong>ห.ร.ม.</strong> (ตัวหารร่วมมาก) จนหารต่อไม่ได้</p>
+    <div class="g2" style="margin-top:14px;">
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง 1: ⁶⁄₈</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ห.ร.ม. ของ 6, 8</h5><p>ตัวหารของ 6: 1,2,3,6 | ตัวหารของ 8: 1,2,4,8 → ห.ร.ม. = 2</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>หารทั้งสอง</h5><p>6÷2=3, 8÷2=4</p></div></div>
+        </div>
+        <div class="ms-res">⁶⁄₈ = ³⁄₄</div>
+      </div>
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง 2: ¹²⁄₁₈</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ห.ร.ม. ของ 12, 18</h5><p>ห.ร.ม. = 6</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>หารทั้งสอง</h5><p>12÷6=2, 18÷6=3</p></div></div>
+        </div>
+        <div class="ms-res">¹²⁄₁₈ = ²⁄₃</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ EQUIV ══════════════ -->
+<div class="sec" id="sec-equiv">
+  <div class="sh">
+    <h2>🔗 เศษส่วนที่เท่ากัน</h2>
+    <p>เศษส่วนหลายตัวที่มีค่าเท่ากัน เพียงแต่เขียนต่างรูปแบบ</p>
+    <div class="sh-line"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+      <span style="background:#FFF7ED;border:1.5px solid #FED7AA;color:#C2410C;padding:5px 14px;border-radius:50px;font-size:13px;font-weight:700;font-family:'Mitr',sans-serif;">📌 ทำไมต้องทำส่วนให้เท่ากัน?</span>
+      <span style="background:#F0FDF4;border:1.5px solid #BBF7D0;color:#15803D;padding:5px 14px;border-radius:50px;font-size:13px;font-weight:700;font-family:'Mitr',sans-serif;">🔧 วิธีหาเศษส่วนที่เท่ากัน</span>
+      <span style="background:#EFF6FF;border:1.5px solid #BFDBFE;color:#1D4ED8;padding:5px 14px;border-radius:50px;font-size:13px;font-weight:700;font-family:'Mitr',sans-serif;">✂️ การทำอย่างต่ำ</span>
+      <span style="background:#F5F3FF;border:1.5px solid #DDD6FE;color:#6D28D9;padding:5px 14px;border-radius:50px;font-size:13px;font-weight:700;font-family:'Mitr',sans-serif;">🔑 ห.ร.ม. และ ค.ร.น.</span>
+    </div>
+  </div>
+
+  <!-- ── WHY SECTION ── -->
+  <div class="card dk">
+    <h3>🤔 ทำไมต้องทำส่วนให้เท่ากัน?</h3>
+    <p style="font-size:15.5px;line-height:2;">เพราะ <strong style="color:#FB923C;">เศษส่วนที่ส่วนต่างกัน ใช้หน่วยวัดคนละขนาด</strong> เหมือนการเปรียบระยะทางเป็นกิโลเมตรกับเมตร — ถ้าไม่แปลงให้เป็นหน่วยเดียวกันก่อน จะบวก ลบ หรือเปรียบเทียบตรง ๆ ไม่ได้</p>
+
+    <!-- Pizza analogy -->
+    <div style="background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.3);border-radius:14px;padding:20px;margin-top:18px;">
+      <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;color:#FB923C;margin-bottom:14px;">🍕 เปรียบด้วยพิซซ่า — ทำไม ½ + ⅓ ≠ ²⁄₅</div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;justify-content:center;">
+        <!-- Pizza half -->
+        <div style="text-align:center;">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="50" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+            <line x1="55" y1="55" x2="55" y2="5" stroke="#D97706" stroke-width="1.5"/>
+            <line x1="55" y1="55" x2="55" y2="105" stroke="#D97706" stroke-width="1.5"/>
+            <path d="M55,55 L55,5 A50,50,0,0,1,105,55 Z" fill="#F97316" opacity=".85"/>
+            <path d="M55,55 L105,55 A50,50,0,0,1,55,105 Z" fill="#F97316" opacity=".85"/>
+            <circle cx="55" cy="55" r="7" fill="#D97706"/>
+          </svg>
+          <p style="font-family:'Mitr',sans-serif;font-size:13px;color:rgba(255,255,255,.8);margin-top:6px;">พิซซ่าแบ่ง <strong style="color:#FB923C;">2 ชิ้น</strong><br>กิน 1 ชิ้น = <strong style="color:#FB923C;">½</strong></p>
+          <p style="font-size:11px;color:rgba(255,255,255,.45);">แต่ละชิ้นใหญ่มาก</p>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:20px;">
+          <div style="font-size:28px;color:#FB923C;font-weight:900;">+</div>
+        </div>
+        <!-- Pizza third -->
+        <div style="text-align:center;">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="50" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+            <line x1="55" y1="55" x2="55" y2="5" stroke="#D97706" stroke-width="1.5"/>
+            <line x1="55" y1="55" x2="98.3" y2="80" stroke="#D97706" stroke-width="1.5"/>
+            <line x1="55" y1="55" x2="11.7" y2="80" stroke="#D97706" stroke-width="1.5"/>
+            <path d="M55,55 L55,5 A50,50,0,0,1,98.3,80 Z" fill="#2DD4BF" opacity=".85"/>
+            <circle cx="55" cy="55" r="7" fill="#D97706"/>
+          </svg>
+          <p style="font-family:'Mitr',sans-serif;font-size:13px;color:rgba(255,255,255,.8);margin-top:6px;">พิซซ่าแบ่ง <strong style="color:#2DD4BF;">3 ชิ้น</strong><br>กิน 1 ชิ้น = <strong style="color:#2DD4BF;">⅓</strong></p>
+          <p style="font-size:11px;color:rgba(255,255,255,.45);">แต่ละชิ้นเล็กกว่า</p>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:20px;">
+          <div style="font-size:28px;color:#FB923C;font-weight:900;">=?</div>
+        </div>
+        <!-- Wrong answer -->
+        <div style="text-align:center;padding-top:10px;">
+          <div style="background:rgba(220,38,38,.2);border:2px solid rgba(220,38,38,.5);border-radius:12px;padding:14px 18px;">
+            <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:#FCA5A5;margin-bottom:6px;">❌ ถ้าบวกตรง ๆ</div>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
+              <span class="f md" style="color:#FCA5A5;"><span class="n" style="border-color:#FCA5A5;">1</span><span class="d">2</span></span>
+              <span style="color:#FCA5A5;font-size:20px;font-weight:900;">+</span>
+              <span class="f md" style="color:#FCA5A5;"><span class="n" style="border-color:#FCA5A5;">1</span><span class="d">3</span></span>
+              <span style="color:#FCA5A5;font-size:20px;font-weight:900;">≠</span>
+              <span class="f md" style="color:#FCA5A5;"><span class="n" style="border-color:#FCA5A5;">2</span><span class="d">5</span></span>
+            </div>
+            <p style="font-size:12px;color:rgba(252,165,165,.8);margin-top:8px;">เพราะ "ชิ้น" มีขนาดต่างกัน!<br>นับชิ้นรวมกันตรง ๆ ไม่ได้</p>
+          </div>
+          <div style="background:rgba(34,197,94,.15);border:2px solid rgba(34,197,94,.4);border-radius:12px;padding:14px 18px;margin-top:10px;">
+            <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:#86EFAC;margin-bottom:6px;">✅ ทำส่วนให้เท่ากันก่อน</div>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
+              <span class="f md" style="color:#86EFAC;"><span class="n" style="border-color:#86EFAC;">3</span><span class="d">6</span></span>
+              <span style="color:#86EFAC;font-size:20px;font-weight:900;">+</span>
+              <span class="f md" style="color:#86EFAC;"><span class="n" style="border-color:#86EFAC;">2</span><span class="d">6</span></span>
+              <span style="color:#86EFAC;font-size:20px;font-weight:900;">=</span>
+              <span class="f md" style="color:#86EFAC;"><span class="n" style="border-color:#86EFAC;">5</span><span class="d">6</span></span>
+            </div>
+            <p style="font-size:12px;color:rgba(134,239,172,.8);margin-top:8px;">"ชิ้น" ขนาดเดียวกันแล้ว นับรวมได้!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ruler analogy -->
+    <div style="background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.25);border-radius:14px;padding:18px;margin-top:14px;">
+      <div style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;color:#2DD4BF;margin-bottom:10px;">📏 เปรียบกับการวัดความยาว</div>
+      <p style="font-size:14px;color:rgba(255,255,255,.75);line-height:1.8;">
+        ถ้าไม้บรรทัดอันแรกแบ่งออกเป็น <strong style="color:#FB923C;">2 ช่อง</strong> และอันที่สองแบ่งเป็น <strong style="color:#2DD4BF;">3 ช่อง</strong><br>
+        "ช่อง" ของแต่ละอันมีขนาดต่างกัน — เราจึงต้องหาช่องที่มีขนาดเท่ากันก่อน<br>
+        → แบ่งเป็น <strong style="color:#86EFAC;">6 ช่อง</strong> เหมือนกันทั้งคู่ แล้วค่อยนับรวม
+      </p>
+    </div>
+  </div>
+
+  <!-- ── PRINCIPLE ── -->
+  <div class="card" style="border-color:var(--or3);background:linear-gradient(135deg,#FFF7ED,#fff);">
+    <h3>💡 หลักการ — ทำให้ส่วนเท่ากันได้อย่างไร?</h3>
+    <p style="font-size:15px;line-height:1.85;margin-bottom:16px;">คูณหรือหาร <strong style="color:var(--or);">เศษและส่วนด้วยจำนวนเดียวกัน</strong> (ที่ไม่ใช่ 0) จะได้เศษส่วนที่<strong style="color:var(--tl);">มีค่าเท่าเดิม</strong></p>
+
+    <!-- Big visual equation chain -->
+    <div style="overflow-x:auto;padding:8px 0;">
+      <div style="display:flex;align-items:center;gap:16px;min-width:500px;justify-content:center;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <span class="f xl" style="color:var(--or);"><span class="n" style="border-color:var(--or);">1</span><span class="d">2</span></span>
+          <p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:8px;">ตั้งต้น</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--or);font-weight:600;margin-bottom:4px;">×2/×2</div>
+          <span style="font-size:28px;color:var(--mu);">→</span>
+        </div>
+        <div style="text-align:center;">
+          <span class="f xl" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">2</span><span class="d">4</span></span>
+          <p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:8px;">ค่าเท่ากัน</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--or);font-weight:600;margin-bottom:4px;">×3/×3</div>
+          <span style="font-size:28px;color:var(--mu);">→</span>
+        </div>
+        <div style="text-align:center;">
+          <span class="f xl" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">3</span><span class="d">6</span></span>
+          <p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:8px;">ค่าเท่ากัน</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--or);font-weight:600;margin-bottom:4px;">×4/×4</div>
+          <span style="font-size:28px;color:var(--mu);">→</span>
+        </div>
+        <div style="text-align:center;">
+          <span class="f xl" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">4</span><span class="d">8</span></span>
+          <p style="font-family:'Mitr',sans-serif;font-size:12px;color:var(--mu);margin-top:8px;">ค่าเท่ากัน</p>
+        </div>
+      </div>
+    </div>
+    <div class="info ior" style="margin-top:14px;">
+      <div class="ico">🔑</div>
+      <div class="txt"><h4>สรุปหลักการ</h4>คูณ (หรือหาร) เศษ และ ส่วน ด้วยตัวเลขเดียวกัน = ได้เศษส่วนใหม่ที่มีค่าเท่ากัน เพราะเราคูณด้วย 1 จริง ๆ (เช่น ²⁄₂ = 1, ³⁄₃ = 1)</div>
+    </div>
+  </div>
+
+  <!-- ── BAR VISUAL ── -->
+  <div class="card">
+    <h3>📊 ภาพแถบ — ทำไมทุกแถบจึงยาวเท่ากัน?</h3>
+    <p style="font-size:14px;color:var(--mu);margin-bottom:16px;">แถบสีส้มในทุกแถวยาวเท่ากันทุกประการ นั่นแปลว่าทั้ง ½, ²⁄₄, ³⁄₆, ⁴⁄₈ <strong>มีค่าเท่ากันจริง ๆ</strong></p>
+    <div class="bar">
+      <div class="bar-lbl" style="font-size:15px;"><span class="f sm" style="color:var(--or);"><span class="n" style="border-color:var(--or);">1</span><span class="d">2</span></span> — แบ่ง 2 ส่วน เอา 1</div>
+      <div class="bar-track" style="height:48px;"><div class="seg" style="background:var(--or);flex:1;font-size:14px;">1</div><div class="seg e" style="flex:1;font-size:14px;">2</div></div>
+    </div>
+    <div class="bar">
+      <div class="bar-lbl" style="font-size:15px;"><span class="f sm" style="color:var(--or);"><span class="n" style="border-color:var(--or);">2</span><span class="d">4</span></span> — แบ่ง 4 ส่วน เอา 2</div>
+      <div class="bar-track" style="height:48px;"><div class="seg" style="background:var(--or);font-size:14px;">1</div><div class="seg" style="background:var(--or);font-size:14px;">2</div><div class="seg e;font-size:14px;">3</div><div class="seg e;font-size:14px;">4</div></div>
+    </div>
+    <div class="bar">
+      <div class="bar-lbl" style="font-size:15px;"><span class="f sm" style="color:var(--or);"><span class="n" style="border-color:var(--or);">3</span><span class="d">6</span></span> — แบ่ง 6 ส่วน เอา 3</div>
+      <div class="bar-track" style="height:48px;"><div class="seg" style="background:var(--or);font-size:14px;">1</div><div class="seg" style="background:var(--or);font-size:14px;">2</div><div class="seg" style="background:var(--or);font-size:14px;">3</div><div class="seg e;font-size:14px;">4</div><div class="seg e;font-size:14px;">5</div><div class="seg e;font-size:14px;">6</div></div>
+    </div>
+    <div class="bar">
+      <div class="bar-lbl" style="font-size:15px;"><span class="f sm" style="color:var(--or);"><span class="n" style="border-color:var(--or);">4</span><span class="d">8</span></span> — แบ่ง 8 ส่วน เอา 4</div>
+      <div class="bar-track" style="height:48px;"><div class="seg" style="background:var(--or);font-size:14px;">1</div><div class="seg" style="background:var(--or);font-size:14px;">2</div><div class="seg" style="background:var(--or);font-size:14px;">3</div><div class="seg" style="background:var(--or);font-size:14px;">4</div><div class="seg e;font-size:14px;">5</div><div class="seg e;font-size:14px;">6</div><div class="seg e;font-size:14px;">7</div><div class="seg e;font-size:14px;">8</div></div>
+    </div>
+    <p style="text-align:center;color:var(--or);font-family:'Mitr',sans-serif;font-weight:600;margin-top:12px;font-size:15px;">ยิ่งแบ่งละเอียดขึ้น แต่ส่วนสีส้มยังคงยาวเท่าเดิม = ค่าไม่เปลี่ยน!</p>
+  </div>
+
+  <!-- ── HOW TO FIND EQUIV ── -->
+  <h3 style="font-family:'Mitr',sans-serif;font-size:20px;margin-bottom:16px;">🔧 วิธีหาเศษส่วนที่เท่ากัน — ทีละขั้นตอน</h3>
+
+  <div class="card or">
+    <h3>✖️ วิธีที่ 1 — คูณเพื่อขยายเศษส่วน</h3>
+    <p style="margin-bottom:16px;">ใช้เมื่อต้องการหาเศษส่วนที่เท่ากันแต่มีส่วนที่ต้องการ (เช่น เพื่อทำส่วนให้เท่ากันก่อนบวก/ลบ)</p>
+
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง 1: หาเศษส่วนที่เท่ากับ ²⁄₃ ที่มีส่วนเป็น 12</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>ถามว่า 3 × ? = 12</h5><p>3 × 4 = 12 ดังนั้นต้องคูณด้วย 4</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>คูณทั้งเศษและส่วนด้วย 4</h5><p>เศษ: 2 × 4 = 8 &nbsp;|&nbsp; ส่วน: 3 × 4 = 12</p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>ผลลัพธ์</h5><p>²⁄₃ = ⁸⁄₁₂ (มีค่าเท่ากัน)</p></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:14px;background:white;border-radius:10px;margin-top:8px;flex-wrap:wrap;">
+        <span class="f lg" style="color:var(--or);"><span class="n" style="border-color:var(--or);">2</span><span class="d">3</span></span>
+        <div style="text-align:center;">
+          <div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--or);font-weight:700;">× 4</div>
+          <div style="font-size:22px;color:var(--mu);">→</div>
+          <div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--or);font-weight:700;">× 4</div>
+        </div>
+        <span class="f lg" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">8</span><span class="d">12</span></span>
+        <span style="font-size:28px;font-weight:900;color:var(--gr);">✓</span>
+      </div>
+    </div>
+
+    <div class="msbox" style="margin-top:12px;">
+      <div class="mst">ตัวอย่าง 2: หาเศษส่วนที่เท่ากับ ¾ ที่มีส่วนเป็น 20</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>4 × ? = 20</h5><p>4 × 5 = 20 → คูณด้วย 5</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>คูณทั้งเศษและส่วนด้วย 5</h5><p>เศษ: 3 × 5 = 15 &nbsp;|&nbsp; ส่วน: 4 × 5 = 20</p></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:14px;background:white;border-radius:10px;margin-top:8px;flex-wrap:wrap;">
+        <span class="f lg" style="color:var(--or);"><span class="n" style="border-color:var(--or);">3</span><span class="d">4</span></span>
+        <div style="text-align:center;"><div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--or);font-weight:700;">× 5</div><div style="font-size:22px;color:var(--mu);">→</div><div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--or);font-weight:700;">× 5</div></div>
+        <span class="f lg" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">15</span><span class="d">20</span></span>
+        <span style="font-size:28px;font-weight:900;color:var(--gr);">✓</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card tl">
+    <h3>➗ วิธีที่ 2 — หาร (ทำเศษส่วนอย่างต่ำ)</h3>
+    <p style="margin-bottom:16px;">ใช้เมื่อต้องการทำให้เศษส่วนอยู่ในรูปที่เล็กที่สุด (อย่างต่ำ) โดยหาร ห.ร.ม. ออก</p>
+
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง 1: ทำ ⁶⁄₈ ให้อยู่ในรูปอย่างต่ำ</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หาตัวหารของ 6 และ 8</h5><p>ตัวหารของ 6: 1, 2, 3, 6 &nbsp;|&nbsp; ตัวหารของ 8: 1, 2, 4, 8</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>หา ห.ร.ม. (ตัวหารร่วมที่มากที่สุด)</h5><p>ตัวที่อยู่ในทั้งสองชุด: 1, 2 → ห.ร.ม. = 2</p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>หารทั้งเศษและส่วนด้วย ห.ร.ม.</h5><p>เศษ: 6 ÷ 2 = 3 &nbsp;|&nbsp; ส่วน: 8 ÷ 2 = 4</p></div></div>
+        <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>ตรวจสอบ — ³⁄₄ หารต่อได้อีกไหม?</h5><p>ห.ร.ม.(3,4) = 1 → หารต่อไม่ได้ = อย่างต่ำแล้ว ✓</p></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:14px;background:white;border-radius:10px;margin-top:8px;flex-wrap:wrap;">
+        <span class="f lg" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">6</span><span class="d">8</span></span>
+        <div style="text-align:center;"><div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--tl);font-weight:700;">÷ 2</div><div style="font-size:22px;color:var(--mu);">→</div><div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--tl);font-weight:700;">÷ 2</div></div>
+        <span class="f lg" style="color:var(--or);"><span class="n" style="border-color:var(--or);">3</span><span class="d">4</span></span>
+        <span style="font-size:28px;font-weight:900;color:var(--gr);">✓</span>
+      </div>
+    </div>
+
+    <div class="msbox" style="margin-top:12px;">
+      <div class="mst">ตัวอย่าง 2: ทำ ¹⁸⁄₂₄ ให้อยู่ในรูปอย่างต่ำ</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ห.ร.ม. ของ 18 และ 24</h5><p>18 = 2×3×3 &nbsp;|&nbsp; 24 = 2×2×2×3 → ห.ร.ม. = 2×3 = 6</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>หารทั้งสองด้วย 6</h5><p>18 ÷ 6 = 3 &nbsp;|&nbsp; 24 ÷ 6 = 4</p></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:14px;background:white;border-radius:10px;margin-top:8px;flex-wrap:wrap;">
+        <span class="f lg" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">18</span><span class="d">24</span></span>
+        <div style="text-align:center;"><div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--tl);font-weight:700;">÷ 6</div><div style="font-size:22px;color:var(--mu);">→</div><div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--tl);font-weight:700;">÷ 6</div></div>
+        <span class="f lg" style="color:var(--or);"><span class="n" style="border-color:var(--or);">3</span><span class="d">4</span></span>
+        <span style="font-size:28px;font-weight:900;color:var(--gr);">✓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WHY SAME DENOMINATOR FOR ADD/SUB ── -->
+  <div class="card" style="border-color:var(--pu3);background:linear-gradient(135deg,#F5F3FF,#fff);">
+    <h3 style="color:var(--pu);">🎯 ทำไมต้องทำส่วนให้เท่ากันก่อนบวก/ลบ?</h3>
+    <p style="font-size:14.5px;line-height:1.85;margin-bottom:16px;color:var(--ink2);">เหตุผลหลัก: <strong>เศษ (ตัวบน) บอกจำนวน "ชิ้น" แต่ชิ้นแต่ละอันต่างขนาดกัน ถ้าส่วนไม่เท่ากัน</strong></p>
+
+    <!-- Side by side wrong vs right -->
+    <div class="g2">
+      <div style="background:var(--re2);border:2px solid var(--re3);border-radius:14px;padding:18px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:700;color:var(--re);margin-bottom:12px;">❌ ผิด — บวกตรง ๆ</div>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;">
+          <span class="f md" style="color:var(--re);"><span class="n" style="border-color:var(--re);">1</span><span class="d">4</span></span>
+          <span style="color:var(--re);font-size:18px;font-weight:900;">+</span>
+          <span class="f md" style="color:var(--re);"><span class="n" style="border-color:var(--re);">1</span><span class="d">2</span></span>
+          <span style="color:var(--re);font-size:18px;font-weight:900;">≠</span>
+          <span class="f md" style="color:var(--re);"><span class="n" style="border-color:var(--re);">2</span><span class="d">6</span></span>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:10px;">
+          <div class="bar-track" style="height:36px;">
+            <div class="seg" style="background:var(--re);flex:1;font-size:12px;">¼</div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu);text-align:center;margin-top:4px;">¼ (แบ่ง 4 ช่อง เอา 1)</div>
+          <div class="bar-track" style="height:36px;margin-top:6px;">
+            <div class="seg" style="background:var(--re);flex:1;font-size:12px;">½</div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu);text-align:center;margin-top:4px;">½ (แบ่ง 2 ช่อง เอา 1) — ช่องใหญ่กว่า!</div>
+        </div>
+        <p style="font-size:12px;color:var(--re);margin-top:8px;text-align:center;">ช่องขนาดไม่เท่ากัน นับรวมกันไม่ได้!</p>
+      </div>
+
+      <div style="background:var(--gr2);border:2px solid var(--gr3);border-radius:14px;padding:18px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:700;color:var(--gr);margin-bottom:12px;">✅ ถูก — ทำส่วนให้เท่ากันก่อน</div>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;">
+          <span class="f md" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">1</span><span class="d">4</span></span>
+          <span style="color:var(--gr);font-size:18px;font-weight:900;">+</span>
+          <span class="f md" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">2</span><span class="d">4</span></span>
+          <span style="color:var(--gr);font-size:18px;font-weight:900;">=</span>
+          <span class="f md" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">3</span><span class="d">4</span></span>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:10px;">
+          <div class="bar-track" style="height:36px;">
+            <div class="seg" style="background:var(--gr);flex:1;font-size:12px;">1</div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu);text-align:center;margin-top:4px;">¼</div>
+          <div class="bar-track" style="height:36px;margin-top:6px;">
+            <div class="seg" style="background:var(--bl);flex:1;font-size:12px;">1</div>
+            <div class="seg" style="background:var(--bl);flex:1;font-size:12px;">2</div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+            <div class="seg e" style="flex:1;font-size:12px;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu);text-align:center;margin-top:4px;">½ = ²⁄₄ (แปลงให้ส่วนเป็น 4 แล้ว)</div>
+        </div>
+        <p style="font-size:12px;color:var(--gr);margin-top:8px;text-align:center;">ช่องขนาดเท่ากันหมด → นับรวมได้เลย!</p>
+      </div>
+    </div>
+
+    <!-- Key insight -->
+    <div style="background:linear-gradient(135deg,#1C1917,#292524);border-radius:12px;padding:18px;margin-top:16px;">
+      <p style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;color:#FB923C;margin-bottom:8px;">💡 สรุปเหตุผลสำคัญ</p>
+      <div style="display:grid;gap:8px;">
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">1.</span><span style="color:rgba(255,255,255,.82);font-size:14px;line-height:1.7;">เศษ (ตัวบน) ทำหน้าที่นับจำนวน "ชิ้น" หรือ "ส่วน"</span></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#FB923C;font-size:16px;flex-shrink:0;">2.</span><span style="color:rgba(255,255,255,.82);font-size:14px;line-height:1.7;">ส่วน (ตัวล่าง) กำหนด "ขนาด" ของแต่ละชิ้น — ถ้าส่วนต่างกัน ชิ้นมีขนาดไม่เท่ากัน</span></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#2DD4BF;font-size:16px;flex-shrink:0;">3.</span><span style="color:rgba(255,255,255,.82);font-size:14px;line-height:1.7;">ต้องทำให้ "ชิ้น" ทุกอันมีขนาดเท่ากันก่อน (ทำส่วนให้เท่ากัน) จึงจะนับรวมหรือลบกันได้อย่างถูกต้อง</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HOW TO MAKE SAME DENOMINATOR ── -->
+  <div class="card bl">
+    <h3>📐 วิธีทำส่วนให้เท่ากัน — ขั้นตอนละเอียด</h3>
+    <p style="margin-bottom:16px;">ใช้ <strong>ค.ร.น. (ตัวคูณร่วมน้อย)</strong> ของส่วนทั้งสอง เป็นส่วนร่วมใหม่</p>
+
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง: ทำให้ ¹⁄₄ และ ⅙ มีส่วนเท่ากัน</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หาพหุคูณของ 4: 4, 8, 12, 16, 20, 24…</h5><p></p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>หาพหุคูณของ 6: 6, 12, 18, 24…</h5><p></p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>ค.ร.น. = จำนวนที่ปรากฏในทั้งสองชุดที่น้อยที่สุด</h5><p>ค.ร.น.(4, 6) = <strong>12</strong></p></div></div>
+        <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>แปลง ¼ ให้มีส่วนเป็น 12</h5><p>12 ÷ 4 = 3 → คูณเศษและส่วนด้วย 3: ¹⁄₄ = ³⁄₁₂</p></div></div>
+        <div class="ms-row"><div class="ms-n">5</div><div class="ms-c"><h5>แปลง ⅙ ให้มีส่วนเป็น 12</h5><p>12 ÷ 6 = 2 → คูณเศษและส่วนด้วย 2: ⅙ = ²⁄₁₂</p></div></div>
+        <div class="ms-row"><div class="ms-n">6</div><div class="ms-c"><h5>ตอนนี้บวกหรือลบได้แล้ว!</h5><p>³⁄₁₂ + ²⁄₁₂ = ⁵⁄₁₂</p></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:16px;background:white;border-radius:10px;margin-top:8px;flex-wrap:wrap;">
+        <span class="f lg" style="color:var(--bl);"><span class="n" style="border-color:var(--bl);">1</span><span class="d">4</span></span>
+        <span style="font-size:20px;color:var(--mu);">→</span>
+        <span class="f lg" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">3</span><span class="d">12</span></span>
+        <span style="font-size:24px;font-weight:900;color:var(--or);">+</span>
+        <span class="f lg" style="color:var(--bl);"><span class="n" style="border-color:var(--bl);">1</span><span class="d">6</span></span>
+        <span style="font-size:20px;color:var(--mu);">→</span>
+        <span class="f lg" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">2</span><span class="d">12</span></span>
+        <span style="font-size:24px;font-weight:900;color:var(--or);">=</span>
+        <span class="f lg" style="color:var(--or);"><span class="n" style="border-color:var(--or);">5</span><span class="d">12</span></span>
+      </div>
+    </div>
+
+    <div class="info ibl" style="margin-top:14px;">
+      <div class="ico">💡</div>
+      <div class="txt"><h4>เคล็ดลับหา ค.ร.น. เร็ว ๆ</h4>ถ้าตัวหนึ่งหารอีกตัวลงตัว → ค.ร.น. คือตัวที่มากกว่า เช่น ค.ร.น.(4, 8) = 8 | ถ้าไม่หารกัน → ลองคูณทั้งสอง แล้วหาร ห.ร.ม. เช่น ค.ร.น.(4, 6) = 4×6÷ห.ร.ม.(4,6) = 24÷2 = 12</div>
+    </div>
+  </div>
+
+  <!-- ── ห.ร.ม. / ค.ร.น. SUMMARY ── -->
+  <div class="card ye">
+    <h3>🔑 สรุป ห.ร.ม. และ ค.ร.น.</h3>
+    <table class="tbl">
+      <tr><th>ชื่อ</th><th>ย่อ</th><th>ความหมาย</th><th>ใช้เมื่อ</th></tr>
+      <tr><td><strong>ตัวหารร่วมมาก</strong></td><td class="tok">ห.ร.ม.</td><td>จำนวนมากที่สุดที่หารทั้งสองได้ลงตัว</td><td>ทำเศษส่วนอย่างต่ำ</td></tr>
+      <tr><td><strong>ตัวคูณร่วมน้อย</strong></td><td class="tok">ค.ร.น.</td><td>จำนวนน้อยที่สุดที่ทั้งสองหารได้ลงตัว</td><td>ทำส่วนให้เท่ากัน, บวก, ลบ, เปรียบเทียบ</td></tr>
+    </table>
+    <div class="g2" style="margin-top:14px;">
+      <div class="info iye" style="margin:0;">
+        <div class="ico">🧮</div>
+        <div class="txt"><h4>ตัวอย่าง ห.ร.ม.</h4>ห.ร.ม.(12, 18): ตัวหารร่วม = 1,2,3,6 → ห.ร.ม. = <strong>6</strong></div>
+      </div>
+      <div class="info iye" style="margin:0;">
+        <div class="ico">🧮</div>
+        <div class="txt"><h4>ตัวอย่าง ค.ร.น.</h4>ค.ร.น.(4, 6): พหุคูณร่วม = 12, 24… → ค.ร.น. = <strong>12</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="teacher-box">
+    <h4>👩‍🏫 เทคนิคสำหรับครู</h4>
+    <ul>
+      <li>ใช้พิซซ่าหรือช็อคโกแลตจริง ๆ แบ่งให้เห็นว่า "ชิ้นขนาดต่างกันนับรวมกันไม่ได้" ก่อนเข้าสู่สัญลักษณ์</li>
+      <li>เน้นว่าการทำส่วนให้เท่ากัน ≠ เปลี่ยนค่าเศษส่วน — แค่เปลี่ยนรูปแบบการเขียน</li>
+      <li>ฝึกให้นักเรียนแสดงลูกศรคูณ (× n บนเศษ และ × n ล่างส่วน) ทุกครั้ง</li>
+      <li>เริ่มจาก ค.ร.น. ง่าย ๆ ก่อน เช่น ½ กับ ⅓ (ค.ร.น.=6) แล้วค่อยยากขึ้น</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ GCD / LCM ══════════════ -->
+<div class="sec" id="sec-gcdlcm">
+  <div class="sh">
+    <h2>🔢 ห.ร.ม. และ ค.ร.น.</h2>
+    <p>สองเครื่องมือสำคัญในการทำงานกับเศษส่วน — เรียนรู้วิธีหาอย่างละเอียดพร้อมตัวอย่าง</p>
+    <div class="sh-line"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <span style="background:#FEF9C3;border:1.5px solid #FDE047;color:#854D0E;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:700;font-family:'Mitr',sans-serif;">ห.ร.ม. = ตัวหารร่วมมาก</span>
+      <span style="background:#DCFCE7;border:1.5px solid #86EFAC;color:#14532D;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:700;font-family:'Mitr',sans-serif;">ค.ร.น. = ตัวคูณร่วมน้อย</span>
+    </div>
+  </div>
+
+  <!-- WHY CARD -->
+  <div class="card dk" style="margin-bottom:20px;">
+    <h3>🤔 ทำไมต้องรู้ ห.ร.ม. และ ค.ร.น.?</h3>
+    <div style="display:grid;gap:12px;margin-top:12px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <span style="background:#F97316;color:#fff;border-radius:8px;padding:4px 10px;font-family:'Mitr',sans-serif;font-weight:700;font-size:13px;flex-shrink:0;">ห.ร.ม.</span>
+        <p style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.75;">ใช้ <strong style="color:#FB923C;">ทำเศษส่วนอย่างต่ำ</strong> เช่น ⁶⁄₈ → ³⁄₄ (หารทั้งเศษและส่วนด้วย ห.ร.ม.=2)</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <span style="background:#0D9488;color:#fff;border-radius:8px;padding:4px 10px;font-family:'Mitr',sans-serif;font-weight:700;font-size:13px;flex-shrink:0;">ค.ร.น.</span>
+        <p style="color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.75;">ใช้ <strong style="color:#2DD4BF;">ทำส่วนให้เท่ากันก่อนบวก/ลบ</strong> เช่น ½ + ⅓ → ต้องทำส่วนเป็น 6 (ค.ร.น. ของ 2 และ 3)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION TABS -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="glTabs">
+    <button onclick="switchGL(0)" id="glt0" style="padding:10px 20px;border-radius:50px;border:2px solid #F97316;background:#F97316;color:#fff;font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;">🟡 ห.ร.ม.</button>
+    <button onclick="switchGL(1)" id="glt1" style="padding:10px 20px;border-radius:50px;border:2px solid #E5E7EB;background:#fff;color:#6B7280;font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;">🟢 ค.ร.น.</button>
+    <button onclick="switchGL(2)" id="glt2" style="padding:10px 20px;border-radius:50px;border:2px solid #E5E7EB;background:#fff;color:#6B7280;font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;">🎮 ลองคำนวณเอง</button>
+  </div>
+
+  <!-- ── TAB 0: ห.ร.ม. ── -->
+  <div id="gl0">
+    <div class="card ye">
+      <h3>🟡 ห.ร.ม. คืออะไร?</h3>
+      <div style="background:#fff;border-radius:12px;padding:16px;margin:12px 0;border:2px solid #FDE047;">
+        <p style="font-size:15px;line-height:1.85;color:#374151;">
+          <strong style="color:#CA8A04;">ห.ร.ม. (ตัวหารร่วมมาก / GCD)</strong> คือ จำนวนเต็มบวกที่<strong>มากที่สุด</strong> ที่สามารถหารจำนวนที่กำหนดได้<strong>ทุกตัวลงตัว</strong> (ไม่เหลือเศษ)
+        </p>
+      </div>
+      <div class="info iye">
+        <div class="ico">🍕</div>
+        <div class="txt">
+          <h4>เข้าใจง่าย ๆ</h4>
+          มีพิซซ่า 12 ชิ้นและขนมปัง 8 ชิ้น อยากแบ่งให้คนได้จำนวนเท่ากันทุกคน โดยใช้ให้หมดพอดี — แบ่งได้มากที่สุดกี่คน? คำตอบคือ ห.ร.ม.(12,8) = <strong>4 คน</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 1: Factor listing -->
+    <div class="card or">
+      <div class="bdg or" style="margin-bottom:10px;">วิธีที่ 1</div>
+      <h3>📋 การแจกแจงตัวประกอบ (Factor Listing)</h3>
+      <p style="margin-bottom:14px;color:#374151;">เขียนรายการตัวประกอบของแต่ละจำนวน แล้วหาตัวที่ <strong>ซ้ำกันทั้งคู่และมากที่สุด</strong></p>
+
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง: หา ห.ร.ม. ของ 12 และ 18</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>เขียนตัวประกอบของ 12</h5><p>12 = 1 × 12 = 2 × 6 = 3 × 4<br>ตัวประกอบ: <strong>1, 2, 3, 4, 6, 12</strong></p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>เขียนตัวประกอบของ 18</h5><p>18 = 1 × 18 = 2 × 9 = 3 × 6<br>ตัวประกอบ: <strong>1, 2, 3, 6, 9, 18</strong></p></div></div>
+          <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>หาตัวที่ซ้ำกัน (ตัวหารร่วม)</h5><p>มีในทั้งสองชุด: <strong>1, 2, 3, 6</strong></p></div></div>
+          <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>เลือกตัวที่มากที่สุด</h5><p>ห.ร.ม.(12, 18) = <strong style="color:#F97316;font-size:16px;">6</strong></p></div></div>
+        </div>
+      </div>
+
+      <!-- Visual grid -->
+      <div style="background:#fff;border-radius:12px;padding:16px;margin-top:12px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#CA8A04;margin-bottom:12px;">แผนภาพตัวประกอบ</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span style="font-size:13px;font-weight:600;color:#374151;min-width:40px;">12:</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">1</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">2</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">3</span>
+          <span style="background:#E5E7EB;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;">4</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">6</span>
+          <span style="background:#E5E7EB;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;">12</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span style="font-size:13px;font-weight:600;color:#374151;min-width:40px;">18:</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">1</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">2</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">3</span>
+          <span style="background:#E5E7EB;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;">9</span>
+          <span style="background:#FDE047;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:700;">6</span>
+          <span style="background:#E5E7EB;border-radius:6px;padding:3px 10px;font-family:'Mitr',sans-serif;font-size:13px;">18</span>
+        </div>
+        <div style="background:#FEF9C3;border-radius:8px;padding:10px;font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;color:#854D0E;">
+          🟡 ตัวสีเหลือง = ตัวหารร่วม | ใหญ่ที่สุดคือ <span style="font-size:18px;color:#CA8A04;">6</span> = ห.ร.ม.
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 2: Prime factorization -->
+    <div class="card bl">
+      <div class="bdg bl" style="margin-bottom:10px;">วิธีที่ 2</div>
+      <h3>🌳 การแยกตัวประกอบเฉพาะ (Prime Factorization)</h3>
+      <p style="margin-bottom:14px;color:#374151;">แยกทุกจำนวนเป็นผลคูณของจำนวนเฉพาะ แล้วนำตัวที่<strong>ซ้ำกันทุกจำนวน</strong>มาคูณกัน</p>
+
+      <div class="info ibl">
+        <div class="ico">💡</div>
+        <div class="txt"><h4>จำนวนเฉพาะคืออะไร?</h4>จำนวนที่หารได้ลงตัวเฉพาะ 1 กับตัวเอง เช่น 2, 3, 5, 7, 11, 13, 17, 19, 23…</div>
+      </div>
+
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง: หา ห.ร.ม. ของ 24 และ 36</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>แยกตัวประกอบเฉพาะของ 24</h5><p>24 = 2 × 12 = 2 × 2 × 6 = 2 × 2 × 2 × 3<br>= <strong>2³ × 3¹</strong></p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>แยกตัวประกอบเฉพาะของ 36</h5><p>36 = 2 × 18 = 2 × 2 × 9 = 2 × 2 × 3 × 3<br>= <strong>2² × 3²</strong></p></div></div>
+          <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>เลือกตัวประกอบที่ซ้ำกัน — เอายกกำลัง<em>น้อยกว่า</em></h5><p>2 ซ้ำกัน: 2³ กับ 2² → เลือก <strong>2²</strong><br>3 ซ้ำกัน: 3¹ กับ 3² → เลือก <strong>3¹</strong></p></div></div>
+          <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>คูณตัวที่เลือก</h5><p>ห.ร.ม. = 2² × 3 = 4 × 3 = <strong style="color:#2563EB;font-size:16px;">12</strong></p></div></div>
+        </div>
+      </div>
+
+      <!-- Factor tree visual -->
+      <div style="background:#EFF6FF;border-radius:12px;padding:16px;margin-top:12px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#1D4ED8;margin-bottom:14px;">🌳 แผนภูมิต้นไม้ตัวประกอบ</div>
+        <div style="display:flex;gap:32px;flex-wrap:wrap;justify-content:center;">
+          <!-- Tree for 24 -->
+          <div style="text-align:center;">
+            <p style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">24</p>
+            <svg width="140" height="130" viewBox="0 0 140 130" style="overflow:visible;">
+              <!-- 24 -->
+              <circle cx="70" cy="10" r="16" fill="#2563EB"/>
+              <text x="70" y="14" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#fff">24</text>
+              <!-- branches -->
+              <line x1="55" y1="22" x2="35" y2="42" stroke="#9CA3AF" stroke-width="1.5"/>
+              <line x1="85" y1="22" x2="105" y2="42" stroke="#9CA3AF" stroke-width="1.5"/>
+              <!-- 2 and 12 -->
+              <circle cx="30" cy="52" r="15" fill="#BFDBFE"/>
+              <text x="30" y="56" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#1D4ED8">2</text>
+              <circle cx="110" cy="52" r="15" fill="#2563EB"/>
+              <text x="110" y="56" text-anchor="middle" font-family="Mitr" font-size="11" font-weight="700" fill="#fff">12</text>
+              <!-- branches from 12 -->
+              <line x1="98" y1="64" x2="80" y2="82" stroke="#9CA3AF" stroke-width="1.5"/>
+              <line x1="122" y1="64" x2="140" y2="82" stroke="#9CA3AF" stroke-width="1.5"/>
+              <!-- 2 and 6 -->
+              <circle cx="76" cy="92" r="15" fill="#BFDBFE"/>
+              <text x="76" y="96" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#1D4ED8">2</text>
+              <circle cx="144" cy="92" r="15" fill="#2563EB"/>
+              <text x="144" y="96" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#fff">6</text>
+              <!-- branches from 6 -->
+              <line x1="133" y1="104" x2="122" y2="118" stroke="#9CA3AF" stroke-width="1.5"/>
+              <line x1="155" y1="104" x2="166" y2="118" stroke="#9CA3AF" stroke-width="1.5"/>
+              <!-- 2 and 3 -->
+              <circle cx="118" cy="122" r="14" fill="#BFDBFE"/>
+              <text x="118" y="126" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#1D4ED8">2</text>
+              <circle cx="170" cy="122" r="14" fill="#BFDBFE"/>
+              <text x="170" y="126" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#1D4ED8">3</text>
+            </svg>
+            <p style="font-family:'Mitr',sans-serif;font-size:12px;font-weight:700;color:#1D4ED8;margin-top:6px;">24 = 2 × 2 × 2 × 3</p>
+          </div>
+          <!-- Tree for 36 -->
+          <div style="text-align:center;">
+            <p style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;">36</p>
+            <svg width="140" height="130" viewBox="0 0 140 130" style="overflow:visible;">
+              <circle cx="70" cy="10" r="16" fill="#7C3AED"/>
+              <text x="70" y="14" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#fff">36</text>
+              <line x1="55" y1="22" x2="35" y2="42" stroke="#9CA3AF" stroke-width="1.5"/>
+              <line x1="85" y1="22" x2="105" y2="42" stroke="#9CA3AF" stroke-width="1.5"/>
+              <circle cx="30" cy="52" r="15" fill="#DDD6FE"/>
+              <text x="30" y="56" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#7C3AED">2</text>
+              <circle cx="110" cy="52" r="15" fill="#7C3AED"/>
+              <text x="110" y="56" text-anchor="middle" font-family="Mitr" font-size="11" font-weight="700" fill="#fff">18</text>
+              <line x1="98" y1="64" x2="80" y2="82" stroke="#9CA3AF" stroke-width="1.5"/>
+              <line x1="122" y1="64" x2="140" y2="82" stroke="#9CA3AF" stroke-width="1.5"/>
+              <circle cx="76" cy="92" r="15" fill="#DDD6FE"/>
+              <text x="76" y="96" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#7C3AED">2</text>
+              <circle cx="144" cy="92" r="15" fill="#7C3AED"/>
+              <text x="144" y="96" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#fff">9</text>
+              <line x1="133" y1="104" x2="122" y2="118" stroke="#9CA3AF" stroke-width="1.5"/>
+              <line x1="155" y1="104" x2="166" y2="118" stroke="#9CA3AF" stroke-width="1.5"/>
+              <circle cx="118" cy="122" r="14" fill="#DDD6FE"/>
+              <text x="118" y="126" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#7C3AED">3</text>
+              <circle cx="170" cy="122" r="14" fill="#DDD6FE"/>
+              <text x="170" y="126" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="700" fill="#7C3AED">3</text>
+            </svg>
+            <p style="font-family:'Mitr',sans-serif;font-size:12px;font-weight:700;color:#7C3AED;margin-top:6px;">36 = 2 × 2 × 3 × 3</p>
+          </div>
+        </div>
+        <div style="margin-top:16px;background:#fff;border-radius:10px;padding:14px;border:2px solid #DDD6FE;">
+          <p style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;color:#374151;">เปรียบเทียบ: 24 = <span style="color:#1D4ED8;">2² × 3</span> × 2 &nbsp;|&nbsp; 36 = <span style="color:#7C3AED;">2² × 3</span> × 3</p>
+          <p style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:#16A34A;margin-top:6px;">ห.ร.ม. = 2² × 3 = <strong style="font-size:20px;">12</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 3: Division/Euclidean -->
+    <div class="card tl">
+      <div class="bdg tl" style="margin-bottom:10px;">วิธีที่ 3</div>
+      <h3>➗ การหาร (วิธียูคลิด / Euclidean Algorithm)</h3>
+      <p style="margin-bottom:6px;color:#374151;">หารจำนวนใหญ่ด้วยจำนวนเล็ก — เอาเศษมาหารต่อ จนเหลือเศษ 0 ตัวสุดท้ายคือ ห.ร.ม.</p>
+      <div class="info itl" style="margin-bottom:14px;"><div class="ico">⭐</div><div class="txt"><h4>ดีที่สุดสำหรับตัวเลขขนาดใหญ่</h4>เร็วกว่าการแจกแจงตัวประกอบ ใช้ได้กับตัวเลขทุกขนาด</div></div>
+
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง: หา ห.ร.ม. ของ 48 และ 18</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>48 ÷ 18 = 2 เศษ 12</h5><p>48 = 18 × 2 + 12 → เอาเศษ 12 ไปใช้ต่อ</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>18 ÷ 12 = 1 เศษ 6</h5><p>18 = 12 × 1 + 6 → เอาเศษ 6 ไปใช้ต่อ</p></div></div>
+          <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>12 ÷ 6 = 2 เศษ 0</h5><p>12 = 6 × 2 + <strong style="color:#0D9488;">0</strong> → เศษเป็น 0 หยุดได้แล้ว!</p></div></div>
+          <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>ตัวหารสุดท้ายที่ทำให้เศษเป็น 0 คือ ห.ร.ม.</h5><p>ห.ร.ม.(48, 18) = <strong style="color:#0D9488;font-size:16px;">6</strong></p></div></div>
+        </div>
+      </div>
+
+      <!-- Visual chain -->
+      <div style="background:#F0FDFA;border-radius:12px;padding:16px;margin-top:12px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#0F766E;margin-bottom:12px;">🔗 ลูกโซ่การหาร</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;">
+          <span style="background:#0D9488;color:#fff;padding:6px 14px;border-radius:8px;">48 ÷ 18</span>
+          <span style="color:#6B7280;">เศษ 12 →</span>
+          <span style="background:#0D9488;color:#fff;padding:6px 14px;border-radius:8px;">18 ÷ 12</span>
+          <span style="color:#6B7280;">เศษ 6 →</span>
+          <span style="background:#0D9488;color:#fff;padding:6px 14px;border-radius:8px;">12 ÷ 6</span>
+          <span style="color:#6B7280;">เศษ</span>
+          <span style="background:#16A34A;color:#fff;padding:6px 14px;border-radius:8px;font-size:17px;">0 ✓</span>
+        </div>
+        <div style="margin-top:12px;font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:#0D9488;">ห.ร.ม.(48, 18) = 6</div>
+      </div>
+    </div>
+
+    <!-- GCD examples table -->
+    <div class="card">
+      <h3>📋 ตารางตัวอย่าง ห.ร.ม.</h3>
+      <table class="tbl">
+        <tr><th>คู่จำนวน</th><th>ตัวหารร่วม</th><th>ห.ร.ม.</th><th>นำไปใช้</th></tr>
+        <tr><td>6 และ 8</td><td>1, 2</td><td class="tok" style="font-size:16px;">2</td><td>⁶⁄₈ = ³⁄₄</td></tr>
+        <tr><td>12 และ 16</td><td>1, 2, 4</td><td class="tok" style="font-size:16px;">4</td><td>¹²⁄₁₆ = ³⁄₄</td></tr>
+        <tr><td>15 และ 25</td><td>1, 5</td><td class="tok" style="font-size:16px;">5</td><td>¹⁵⁄₂₅ = ³⁄₅</td></tr>
+        <tr><td>14 และ 21</td><td>1, 7</td><td class="tok" style="font-size:16px;">7</td><td>¹⁴⁄₂₁ = ²⁄₃</td></tr>
+        <tr><td>9 และ 15</td><td>1, 3</td><td class="tok" style="font-size:16px;">3</td><td>⁹⁄₁₅ = ³⁄₅</td></tr>
+        <tr><td>7 และ 11</td><td>1</td><td class="tok" style="font-size:16px;">1</td><td>⁷⁄₁₁ อย่างต่ำแล้ว</td></tr>
+      </table>
+      <div class="info ior">
+        <div class="ico">💡</div>
+        <div class="txt"><h4>เมื่อ ห.ร.ม. = 1</h4>หมายความว่าสองจำนวนนั้น "เฉพาะต่อกัน" (Coprime) และเศษส่วนนั้นอยู่ในรูปอย่างต่ำแล้ว ไม่ต้องทำอะไรเพิ่ม</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 1: ค.ร.น. ── -->
+  <div id="gl1" style="display:none;">
+    <div class="card gr">
+      <h3>🟢 ค.ร.น. คืออะไร?</h3>
+      <div style="background:#fff;border-radius:12px;padding:16px;margin:12px 0;border:2px solid #86EFAC;">
+        <p style="font-size:15px;line-height:1.85;color:#374151;">
+          <strong style="color:#16A34A;">ค.ร.น. (ตัวคูณร่วมน้อย / LCM)</strong> คือ จำนวนเต็มบวกที่<strong>น้อยที่สุด</strong> ที่จำนวนที่กำหนดทุกตัวสามารถ<strong>หารได้ลงตัว</strong>
+        </p>
+      </div>
+      <div class="info igr">
+        <div class="ico">📅</div>
+        <div class="txt">
+          <h4>เข้าใจง่าย ๆ</h4>
+          รถเมล์สาย A มาทุก 4 นาที สาย B มาทุก 6 นาที ทั้งคู่มาพร้อมกันครั้งต่อไปในอีกกี่นาที? คำตอบคือ ค.ร.น.(4,6) = <strong>12 นาที</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 1: Multiple listing -->
+    <div class="card or">
+      <div class="bdg or" style="margin-bottom:10px;">วิธีที่ 1</div>
+      <h3>📋 การแจกแจงพหุคูณ (Multiple Listing)</h3>
+      <p style="margin-bottom:14px;color:#374151;">เขียนพหุคูณของแต่ละจำนวนแล้วหาตัวที่<strong>ซ้ำกันทั้งคู่และน้อยที่สุด</strong></p>
+
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง: หา ค.ร.น. ของ 4 และ 6</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>พหุคูณของ 4</h5><p>4, 8, <strong style="color:#F97316;">12</strong>, 16, 20, <strong style="color:#F97316;">24</strong>, 28…</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>พหุคูณของ 6</h5><p>6, <strong style="color:#F97316;">12</strong>, 18, <strong style="color:#F97316;">24</strong>, 30…</p></div></div>
+          <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>พหุคูณร่วม (ซ้ำกันทั้งสองชุด)</h5><p>12, 24, 36… → น้อยที่สุดคือ <strong style="color:#F97316;font-size:16px;">12</strong></p></div></div>
+        </div>
+      </div>
+
+      <!-- Number line visualization -->
+      <div style="background:#fff;border-radius:12px;padding:16px;margin-top:12px;overflow-x:auto;">
+        <div style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#CA8A04;margin-bottom:12px;">เส้นจำนวน — พหุคูณของ 4 และ 6</div>
+        <div style="min-width:340px;">
+          <!-- Row for 4 -->
+          <div style="margin-bottom:10px;">
+            <div style="font-size:12px;font-weight:600;color:#F97316;margin-bottom:4px;font-family:'Mitr',sans-serif;">พหุคูณของ 4:</div>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <div style="width:3px;height:20px;background:#E5E7EB;border-radius:2px;"></div>
+              <div style="flex:1;height:2px;background:#E5E7EB;position:relative;">
+                <div style="position:absolute;left:calc(4/24*100% - 12px);top:-12px;"><div style="width:24px;height:24px;border-radius:50%;background:#FED7AA;border:2px solid #F97316;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:10px;font-weight:700;color:#C2410C;">4</div></div>
+                <div style="position:absolute;left:calc(8/24*100% - 12px);top:-12px;"><div style="width:24px;height:24px;border-radius:50%;background:#FED7AA;border:2px solid #F97316;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:10px;font-weight:700;color:#C2410C;">8</div></div>
+                <div style="position:absolute;left:calc(12/24*100% - 14px);top:-14px;"><div style="width:28px;height:28px;border-radius:50%;background:#F97316;border:2px solid #C2410C;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:11px;font-weight:700;color:#fff;">12</div></div>
+                <div style="position:absolute;left:calc(16/24*100% - 12px);top:-12px;"><div style="width:24px;height:24px;border-radius:50%;background:#FED7AA;border:2px solid #F97316;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:10px;font-weight:700;color:#C2410C;">16</div></div>
+                <div style="position:absolute;left:calc(20/24*100% - 12px);top:-12px;"><div style="width:24px;height:24px;border-radius:50%;background:#FED7AA;border:2px solid #F97316;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:10px;font-weight:700;color:#C2410C;">20</div></div>
+                <div style="position:absolute;left:calc(24/24*100% - 14px);top:-14px;"><div style="width:28px;height:28px;border-radius:50%;background:#F97316;border:2px solid #C2410C;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:11px;font-weight:700;color:#fff;">24</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+          <!-- Row for 6 -->
+          <div style="margin-bottom:6px;">
+            <div style="font-size:12px;font-weight:600;color:#16A34A;margin-bottom:4px;font-family:'Mitr',sans-serif;">พหุคูณของ 6:</div>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <div style="width:3px;height:20px;background:#E5E7EB;border-radius:2px;"></div>
+              <div style="flex:1;height:2px;background:#E5E7EB;position:relative;">
+                <div style="position:absolute;left:calc(6/24*100% - 12px);top:-12px;"><div style="width:24px;height:24px;border-radius:50%;background:#BBF7D0;border:2px solid #16A34A;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:10px;font-weight:700;color:#15803D;">6</div></div>
+                <div style="position:absolute;left:calc(12/24*100% - 14px);top:-14px;"><div style="width:28px;height:28px;border-radius:50%;background:#16A34A;border:2px solid #15803D;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:11px;font-weight:700;color:#fff;">12</div></div>
+                <div style="position:absolute;left:calc(18/24*100% - 12px);top:-12px;"><div style="width:24px;height:24px;border-radius:50%;background:#BBF7D0;border:2px solid #16A34A;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:10px;font-weight:700;color:#15803D;">18</div></div>
+                <div style="position:absolute;left:calc(24/24*100% - 14px);top:-14px;"><div style="width:28px;height:28px;border-radius:50%;background:#16A34A;border:2px solid #15803D;display:flex;align-items:center;justify-content:center;font-family:'Mitr',sans-serif;font-size:11px;font-weight:700;color:#fff;">24</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:20px;background:#F0FDF4;border-radius:8px;padding:10px;font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#15803D;">
+            ⭐ ทั้งคู่พบกันที่ 12 เป็นครั้งแรก → ค.ร.น.(4,6) = <span style="font-size:18px;color:#16A34A;">12</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 2: Prime factorization LCM -->
+    <div class="card bl">
+      <div class="bdg bl" style="margin-bottom:10px;">วิธีที่ 2</div>
+      <h3>🌳 การแยกตัวประกอบเฉพาะ</h3>
+      <p style="margin-bottom:14px;color:#374151;">นำตัวประกอบเฉพาะที่<strong>ปรากฏในจำนวนใดจำนวนหนึ่ง</strong> — เลือกยกกำลัง<em>มากกว่า</em>มาคูณกัน</p>
+
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง: หา ค.ร.น. ของ 12 และ 18</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>แยกตัวประกอบเฉพาะ</h5><p>12 = 2² × 3 &nbsp;&nbsp;|&nbsp;&nbsp; 18 = 2 × 3²</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>รวบรวมตัวประกอบเฉพาะทั้งหมด</h5><p>มี 2 และ 3 (จากทั้งสองจำนวน)</p></div></div>
+          <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>เลือกยกกำลังมากสุดของแต่ละตัว</h5><p>2: มี 2² กับ 2¹ → เลือก <strong>2²</strong><br>3: มี 3¹ กับ 3² → เลือก <strong>3²</strong></p></div></div>
+          <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>คูณทั้งหมด</h5><p>ค.ร.น. = 2² × 3² = 4 × 9 = <strong style="color:#2563EB;font-size:16px;">36</strong></p></div></div>
+        </div>
+      </div>
+
+      <!-- Comparison table -->
+      <div style="background:#EFF6FF;border-radius:12px;padding:16px;margin-top:12px;overflow-x:auto;">
+        <div style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#1D4ED8;margin-bottom:12px;">เปรียบเทียบการเลือก ห.ร.ม. vs ค.ร.น.</div>
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:280px;">
+          <tr style="background:#1D4ED8;color:#fff;">
+            <th style="padding:8px 12px;text-align:left;border-radius:6px 0 0 0;">ตัวประกอบ</th>
+            <th style="padding:8px 12px;text-align:center;">12</th>
+            <th style="padding:8px 12px;text-align:center;">18</th>
+            <th style="padding:8px 12px;text-align:center;color:#FDE047;">ห.ร.ม. (เลือกน้อย)</th>
+            <th style="padding:8px 12px;text-align:center;color:#86EFAC;border-radius:0 6px 0 0;">ค.ร.น. (เลือกมาก)</th>
+          </tr>
+          <tr style="background:#F8FAFC;">
+            <td style="padding:8px 12px;font-weight:700;color:#2563EB;">2</td>
+            <td style="padding:8px 12px;text-align:center;">2²</td>
+            <td style="padding:8px 12px;text-align:center;">2¹</td>
+            <td style="padding:8px 12px;text-align:center;font-weight:700;color:#CA8A04;">2¹ = 2</td>
+            <td style="padding:8px 12px;text-align:center;font-weight:700;color:#16A34A;">2² = 4</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 12px;font-weight:700;color:#2563EB;">3</td>
+            <td style="padding:8px 12px;text-align:center;">3¹</td>
+            <td style="padding:8px 12px;text-align:center;">3²</td>
+            <td style="padding:8px 12px;text-align:center;font-weight:700;color:#CA8A04;">3¹ = 3</td>
+            <td style="padding:8px 12px;text-align:center;font-weight:700;color:#16A34A;">3² = 9</td>
+          </tr>
+          <tr style="background:#FFF9C2;">
+            <td style="padding:10px 12px;font-weight:700;" colspan="3">ผลคูณ</td>
+            <td style="padding:10px 12px;text-align:center;font-weight:700;font-size:16px;color:#CA8A04;">2×3 = 6</td>
+            <td style="padding:10px 12px;text-align:center;font-weight:700;font-size:16px;color:#16A34A;">4×9 = 36</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- METHOD 3: Formula LCM from GCD -->
+    <div class="card pu">
+      <div class="bdg pu" style="margin-bottom:10px;">วิธีที่ 3</div>
+      <h3>🔁 ใช้สูตร: ค.ร.น. = (a × b) ÷ ห.ร.ม.(a,b)</h3>
+      <p style="margin-bottom:14px;color:#374151;">ถ้ารู้ ห.ร.ม. แล้ว สามารถหา ค.ร.น. ได้ทันทีโดยใช้สูตรนี้</p>
+
+      <div class="fmla">
+        <div class="ftit">สูตร</div>
+        <div class="feq">ค.ร.น.(a, b) = <span class="or">(a × b)</span> ÷ <span class="te">ห.ร.ม.(a, b)</span></div>
+      </div>
+
+      <div class="msbox" style="margin-top:14px;">
+        <div class="mst">ตัวอย่าง 1: หา ค.ร.น. ของ 8 และ 12</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ห.ร.ม.(8, 12) = 4</h5><p>ตัวประกอบของ 8: 1,2,4,8 | ของ 12: 1,2,3,4,6,12 → ห.ร.ม. = 4</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>ใช้สูตร</h5><p>ค.ร.น. = (8 × 12) ÷ 4 = 96 ÷ 4 = <strong style="color:#7C3AED;font-size:16px;">24</strong></p></div></div>
+        </div>
+      </div>
+
+      <div class="msbox" style="margin-top:12px;">
+        <div class="mst">ตัวอย่าง 2: หา ค.ร.น. ของ 9 และ 15</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ห.ร.ม.(9, 15) = 3</h5><p>ตัวประกอบร่วม: 1, 3 → ห.ร.ม. = 3</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>ใช้สูตร</h5><p>ค.ร.น. = (9 × 15) ÷ 3 = 135 ÷ 3 = <strong style="color:#7C3AED;font-size:16px;">45</strong></p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LCM examples table -->
+    <div class="card">
+      <h3>📋 ตารางตัวอย่าง ค.ร.น.</h3>
+      <table class="tbl">
+        <tr><th>คู่จำนวน</th><th>ค.ร.น.</th><th>นำไปใช้</th><th>ผลลัพธ์</th></tr>
+        <tr><td>2 และ 3</td><td class="tok" style="font-size:16px;">6</td><td>½ + ⅓</td><td>³⁄₆ + ²⁄₆ = ⁵⁄₆</td></tr>
+        <tr><td>4 และ 6</td><td class="tok" style="font-size:16px;">12</td><td>¾ − ⅙</td><td>⁹⁄₁₂ − ²⁄₁₂ = ⁷⁄₁₂</td></tr>
+        <tr><td>3 และ 5</td><td class="tok" style="font-size:16px;">15</td><td>⅔ + ⅖</td><td>¹⁰⁄₁₅ + ⁶⁄₁₅ = ¹⁶⁄₁₅</td></tr>
+        <tr><td>4 และ 8</td><td class="tok" style="font-size:16px;">8</td><td>¾ + ⅛</td><td>⁶⁄₈ + ⅛ = ⁷⁄₈</td></tr>
+        <tr><td>5 และ 7</td><td class="tok" style="font-size:16px;">35</td><td>⅖ + ³⁄₇</td><td>¹⁴⁄₃₅ + ¹⁵⁄₃₅ = ²⁹⁄₃₅</td></tr>
+        <tr><td>6 และ 10</td><td class="tok" style="font-size:16px;">30</td><td>⅙ + ³⁄₁₀</td><td>⁵⁄₃₀ + ⁹⁄₃₀ = ¹⁴⁄₃₀ = ⁷⁄₁₅</td></tr>
+      </table>
+      <div class="info itl">
+        <div class="ico">💡</div>
+        <div class="txt"><h4>เคล็ดลับ</h4>ถ้าตัวหนึ่งหารอีกตัวได้ลงตัว → ค.ร.น. = ตัวที่มากกว่า เช่น ค.ร.น.(4,8) = 8 เพราะ 8÷4=2 ลงตัว</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 2: INTERACTIVE CALCULATOR ── -->
+  <div id="gl2" style="display:none;">
+    <div class="card" style="border-color:#FDE047;background:linear-gradient(135deg,#FEFCE8,#fff);">
+      <h3>🎮 คำนวณ ห.ร.ม. และ ค.ร.น. ด้วยตัวเอง</h3>
+      <p style="color:#374151;margin-bottom:20px;">ใส่ตัวเลขสองจำนวน แล้วดูวิธีคำนวณทีละขั้น</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+        <div>
+          <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;margin-bottom:8px;color:#374151;">จำนวนที่ 1</div>
+          <input id="glA" type="number" min="1" max="200" value="12"
+            style="width:100%;padding:12px 16px;border:2px solid #E5E7EB;border-radius:12px;font-family:'Mitr',sans-serif;font-size:22px;font-weight:700;text-align:center;color:#F97316;outline:none;-webkit-appearance:none;"
+            oninput="calcGL()">
+        </div>
+        <div>
+          <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;margin-bottom:8px;color:#374151;">จำนวนที่ 2</div>
+          <input id="glB" type="number" min="1" max="200" value="18"
+            style="width:100%;padding:12px 16px;border:2px solid #E5E7EB;border-radius:12px;font-family:'Mitr',sans-serif;font-size:22px;font-weight:700;text-align:center;color:#7C3AED;outline:none;-webkit-appearance:none;"
+            oninput="calcGL()">
+        </div>
+      </div>
+
+      <!-- Quick preset buttons -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:13px;color:#6B7280;margin-bottom:8px;font-weight:600;">ตัวอย่างด่วน:</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button onclick="setGL(6,8)" style="padding:6px 14px;border-radius:8px;border:1.5px solid #E5E7EB;background:#fff;font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:#374151;">6, 8</button>
+          <button onclick="setGL(12,16)" style="padding:6px 14px;border-radius:8px;border:1.5px solid #E5E7EB;background:#fff;font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:#374151;">12, 16</button>
+          <button onclick="setGL(15,25)" style="padding:6px 14px;border-radius:8px;border:1.5px solid #E5E7EB;background:#fff;font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:#374151;">15, 25</button>
+          <button onclick="setGL(9,21)" style="padding:6px 14px;border-radius:8px;border:1.5px solid #E5E7EB;background:#fff;font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:#374151;">9, 21</button>
+          <button onclick="setGL(24,36)" style="padding:6px 14px;border-radius:8px;border:1.5px solid #E5E7EB;background:#fff;font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:#374151;">24, 36</button>
+          <button onclick="setGL(7,11)" style="padding:6px 14px;border-radius:8px;border:1.5px solid #E5E7EB;background:#fff;font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:#374151;">7, 11</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+        <div id="glGCDBox" style="background:linear-gradient(135deg,#FEF9C3,#FFFDE7);border:3px solid #FDE047;border-radius:16px;padding:20px;text-align:center;">
+          <div style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#854D0E;margin-bottom:8px;">ห.ร.ม.</div>
+          <div id="glGCD" style="font-family:'Mitr',sans-serif;font-size:52px;font-weight:700;color:#CA8A04;line-height:1;">6</div>
+          <div id="glGCDNote" style="font-size:12px;color:#854D0E;margin-top:6px;font-family:'Mitr',sans-serif;"></div>
+        </div>
+        <div id="glLCMBox" style="background:linear-gradient(135deg,#DCFCE7,#F0FDF4);border:3px solid #86EFAC;border-radius:16px;padding:20px;text-align:center;">
+          <div style="font-family:'Mitr',sans-serif;font-size:13px;font-weight:600;color:#14532D;margin-bottom:8px;">ค.ร.น.</div>
+          <div id="glLCM" style="font-family:'Mitr',sans-serif;font-size:52px;font-weight:700;color:#16A34A;line-height:1;">36</div>
+          <div id="glLCMNote" style="font-size:12px;color:#14532D;margin-top:6px;font-family:'Mitr',sans-serif;"></div>
+        </div>
+      </div>
+
+      <!-- Step breakdown -->
+      <div style="display:grid;gap:12px;">
+        <!-- GCD steps -->
+        <div style="background:#FEF9C3;border:1.5px solid #FDE047;border-radius:14px;padding:16px;">
+          <div style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:700;color:#854D0E;margin-bottom:10px;">🟡 วิธีหา ห.ร.ม. (แยกตัวประกอบ)</div>
+          <div id="glGCDSteps" style="font-size:14px;color:#374151;line-height:1.9;"></div>
+        </div>
+        <!-- LCM steps -->
+        <div style="background:#DCFCE7;border:1.5px solid #86EFAC;border-radius:14px;padding:16px;">
+          <div style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:700;color:#14532D;margin-bottom:10px;">🟢 วิธีหา ค.ร.น. (ใช้สูตร)</div>
+          <div id="glLCMSteps" style="font-size:14px;color:#374151;line-height:1.9;"></div>
+        </div>
+        <!-- Factor visual -->
+        <div style="background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:14px;padding:16px;">
+          <div style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:700;color:#1D4ED8;margin-bottom:10px;">📊 แผนภาพตัวประกอบร่วม</div>
+          <div id="glFactorViz" style="overflow-x:auto;"></div>
+        </div>
+        <!-- Usage -->
+        <div style="background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:14px;padding:16px;">
+          <div style="font-family:'Mitr',sans-serif;font-size:14px;font-weight:700;color:#6D28D9;margin-bottom:10px;">🎯 นำไปใช้กับเศษส่วน</div>
+          <div id="glUsage" style="font-size:14px;color:#374151;line-height:1.9;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY COMPARISON -->
+  <div style="margin-top:20px;background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.07);border:1px solid #E5E7EB;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#1C1917,#292524);padding:20px 26px;display:flex;align-items:center;gap:12px;">
+      <span style="font-size:22px;">📌</span>
+      <h3 style="font-family:'Mitr',sans-serif;font-size:19px;font-weight:700;color:#fff;margin:0;">สรุปเปรียบเทียบ ห.ร.ม. และ ค.ร.น.</h3>
+    </div>
+
+    <!-- Custom table — no .tbl class to avoid background override -->
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:14.5px;min-width:360px;">
+        <!-- Header row -->
+        <thead>
+          <tr>
+            <th style="padding:14px 16px;text-align:left;background:#F3F4F6;color:#111827;font-family:'Mitr',sans-serif;font-size:14px;border-bottom:3px solid #E5E7EB;width:35%;">หัวข้อ</th>
+            <th style="padding:14px 16px;text-align:center;background:#CA8A04;color:#fff;font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;border-bottom:3px solid #A16207;">🟡 ห.ร.ม.</th>
+            <th style="padding:14px 16px;text-align:center;background:#16A34A;color:#fff;font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;border-bottom:3px solid #15803D;">🟢 ค.ร.น.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #E5E7EB;">
+            <td style="padding:13px 16px;font-weight:700;color:#111827;background:#F9FAFB;font-family:'Mitr',sans-serif;">ย่อมาจาก</td>
+            <td style="padding:13px 16px;text-align:center;color:#92400E;font-weight:700;background:#FEF3C7;font-family:'Mitr',sans-serif;font-size:14px;">ตัวหารร่วมมาก</td>
+            <td style="padding:13px 16px;text-align:center;color:#14532D;font-weight:700;background:#DCFCE7;font-family:'Mitr',sans-serif;font-size:14px;">ตัวคูณร่วมน้อย</td>
+          </tr>
+          <tr style="border-bottom:1px solid #E5E7EB;">
+            <td style="padding:13px 16px;font-weight:700;color:#111827;background:#F9FAFB;font-family:'Mitr',sans-serif;">ภาษาอังกฤษ</td>
+            <td style="padding:13px 16px;text-align:center;color:#92400E;font-weight:800;background:#FEF3C7;font-family:'Mitr',sans-serif;font-size:16px;letter-spacing:.5px;">GCD / HCF</td>
+            <td style="padding:13px 16px;text-align:center;color:#14532D;font-weight:800;background:#DCFCE7;font-family:'Mitr',sans-serif;font-size:16px;letter-spacing:.5px;">LCM</td>
+          </tr>
+          <tr style="border-bottom:1px solid #E5E7EB;">
+            <td style="padding:13px 16px;font-weight:700;color:#111827;background:#F9FAFB;font-family:'Mitr',sans-serif;">หมายความว่า</td>
+            <td style="padding:13px 16px;text-align:center;background:#FEF3C7;color:#111827;font-size:14px;line-height:1.6;">
+              ตัวหารที่<strong style="color:#92400E;font-size:16px;"> ใหญ่ที่สุด</strong><br>ที่หารได้ทุกตัวลงตัว
+            </td>
+            <td style="padding:13px 16px;text-align:center;background:#DCFCE7;color:#111827;font-size:14px;line-height:1.6;">
+              พหุคูณที่<strong style="color:#14532D;font-size:16px;"> เล็กที่สุด</strong><br>ที่ทุกตัวหารได้ลงตัว
+            </td>
+          </tr>
+          <tr style="border-bottom:1px solid #E5E7EB;">
+            <td style="padding:13px 16px;font-weight:700;color:#111827;background:#F9FAFB;font-family:'Mitr',sans-serif;">เลือกยกกำลัง</td>
+            <td style="padding:13px 16px;text-align:center;background:#FEF3C7;">
+              <span style="display:inline-block;background:#CA8A04;color:#fff;font-weight:700;padding:6px 18px;border-radius:8px;font-family:'Mitr',sans-serif;font-size:14px;">เลือกน้อยกว่า ⬇️</span>
+            </td>
+            <td style="padding:13px 16px;text-align:center;background:#DCFCE7;">
+              <span style="display:inline-block;background:#16A34A;color:#fff;font-weight:700;padding:6px 18px;border-radius:8px;font-family:'Mitr',sans-serif;font-size:14px;">เลือกมากกว่า ⬆️</span>
+            </td>
+          </tr>
+          <tr style="border-bottom:1px solid #E5E7EB;">
+            <td style="padding:13px 16px;font-weight:700;color:#111827;background:#F9FAFB;font-family:'Mitr',sans-serif;">ใช้กับเศษส่วน</td>
+            <td style="padding:13px 16px;text-align:center;background:#FEF3C7;">
+              <span style="display:inline-block;background:#B45309;color:#fff;font-weight:700;padding:5px 12px;border-radius:8px;font-family:'Mitr',sans-serif;font-size:13px;margin-bottom:5px;">ทำอย่างต่ำ ✂️</span><br>
+              <span style="color:#374151;font-size:13px;font-weight:500;">หารเศษและส่วนด้วย ห.ร.ม.</span>
+            </td>
+            <td style="padding:13px 16px;text-align:center;background:#DCFCE7;">
+              <span style="display:inline-block;background:#15803D;color:#fff;font-weight:700;padding:5px 12px;border-radius:8px;font-family:'Mitr',sans-serif;font-size:13px;margin-bottom:5px;">ทำส่วนให้เท่ากัน 🔗</span><br>
+              <span style="color:#374151;font-size:13px;font-weight:500;">ก่อนบวก/ลบเศษส่วน</span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:13px 16px;font-weight:700;color:#111827;background:#F9FAFB;font-family:'Mitr',sans-serif;">ตัวอย่าง</td>
+            <td style="padding:13px 16px;text-align:center;background:#FEF3C7;font-family:'Mitr',sans-serif;font-size:17px;font-weight:800;color:#92400E;">ห.ร.ม.(12, 18) = 6</td>
+            <td style="padding:13px 16px;text-align:center;background:#DCFCE7;font-family:'Mitr',sans-serif;font-size:17px;font-weight:800;color:#14532D;">ค.ร.น.(4, 6) = 12</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Key facts -->
+    <div style="padding:18px 20px;background:#F8F7F4;border-top:2px solid #E5E7EB;display:grid;gap:10px;">
+      <div style="display:flex;gap:10px;align-items:flex-start;">
+        <span style="background:#CA8A04;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;font-family:'Mitr',sans-serif;">1</span>
+        <p style="color:#111827;font-size:14px;margin:0;line-height:1.7;"><strong style="color:#92400E;">ห.ร.ม.</strong> ≤ ตัวเลขที่เล็กกว่าเสมอ เพราะต้องหารตัวเล็กนั้นได้ลงตัว</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;">
+        <span style="background:#16A34A;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;font-family:'Mitr',sans-serif;">2</span>
+        <p style="color:#111827;font-size:14px;margin:0;line-height:1.7;"><strong style="color:#14532D;">ค.ร.น.</strong> ≥ ตัวเลขที่ใหญ่กว่าเสมอ เพราะต้องหารได้ทั้งสองตัว</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;">
+        <span style="background:#F97316;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;font-family:'Mitr',sans-serif;">3</span>
+        <p style="color:#111827;font-size:14px;margin:0;line-height:1.7;"><strong style="color:#C2410C;">ห.ร.ม. × ค.ร.น. = a × b</strong> เสมอ — เช่น ห.ร.ม.(12,18)×ค.ร.น.(12,18) = 6×36 = 216 = 12×18</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ COMPARE ══════════════ -->
+<div class="sec" id="sec-compare">
+  <div class="sh"><h2>⚖️ การเปรียบเทียบเศษส่วน</h2><p>3 กรณีครบถ้วน พร้อมการเรียงลำดับ</p><div class="sh-line"></div></div>
+
+  <div class="card bl">
+    <div class="bdg bl">กรณีที่ 1</div>
+    <h3>🔵 ส่วนเท่ากัน — ดูที่เศษ</h3>
+    <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0;">
+      <span class="f lg" style="color:var(--bl);"><span class="n" style="border-color:var(--bl);">3</span><span class="d">8</span></span>
+      <span style="font-size:32px;font-weight:900;color:var(--re);">&lt;</span>
+      <span class="f lg" style="color:var(--bl);"><span class="n" style="border-color:var(--bl);">7</span><span class="d">8</span></span>
+    </div>
+    <div class="bar"><div class="bar-lbl">³⁄₈</div><div class="bar-track"><div class="seg" style="background:var(--bl);">1</div><div class="seg" style="background:var(--bl);">2</div><div class="seg" style="background:var(--bl);">3</div><div class="seg e">4</div><div class="seg e">5</div><div class="seg e">6</div><div class="seg e">7</div><div class="seg e">8</div></div></div>
+    <div class="bar"><div class="bar-lbl">⁷⁄₈</div><div class="bar-track"><div class="seg" style="background:var(--bl);">1</div><div class="seg" style="background:var(--bl);">2</div><div class="seg" style="background:var(--bl);">3</div><div class="seg" style="background:var(--bl);">4</div><div class="seg" style="background:var(--bl);">5</div><div class="seg" style="background:var(--bl);">6</div><div class="seg" style="background:var(--bl);">7</div><div class="seg e">8</div></div></div>
+  </div>
+
+  <div class="card gr">
+    <div class="bdg gr">กรณีที่ 2</div>
+    <h3>🟢 เศษเท่ากัน — ดูที่ส่วน</h3>
+    <p>ส่วนมากกว่า = แบ่งละเอียดกว่า = ค่า <strong>น้อยกว่า</strong></p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0;">
+      <span class="f lg" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">3</span><span class="d">4</span></span>
+      <span style="font-size:32px;font-weight:900;color:var(--re);">&gt;</span>
+      <span class="f lg" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">3</span><span class="d">8</span></span>
+    </div>
+    <div class="info igr"><div class="ico">🍕</div><div class="txt"><h4>เปรียบด้วยพิซซ่า</h4>พิซซ่าแบ่ง 4 ชิ้น vs แบ่ง 8 ชิ้น — ชิ้นที่ 4 ชิ้นใหญ่กว่า ดังนั้น ³⁄₄ > ³⁄₈</div></div>
+  </div>
+
+  <div class="card or">
+    <div class="bdg or">กรณีที่ 3</div>
+    <h3>🟠 ส่วนต่างกัน — ทำส่วนให้เท่ากันก่อน</h3>
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง: เปรียบเทียบ ²⁄₃ กับ ³⁄₄</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ค.ร.น. ของ 3 และ 4</h5><p>ค.ร.น. = 12</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>แปลง ²⁄₃ → ⁸⁄₁₂</h5><p>12÷3=4 → 2×4=8 ดังนั้น ²⁄₃ = ⁸⁄₁₂</p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>แปลง ³⁄₄ → ⁹⁄₁₂</h5><p>12÷4=3 → 3×3=9 ดังนั้น ³⁄₄ = ⁹⁄₁₂</p></div></div>
+        <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>เปรียบเทียบ</h5><p>8 &lt; 9 ดังนั้น ²⁄₃ &lt; ³⁄₄</p></div></div>
+      </div>
+    </div>
+    <div class="bar"><div class="bar-lbl">²⁄₃ = ⁸⁄₁₂</div><div class="bar-track"><div class="seg" style="background:var(--or);">1</div><div class="seg" style="background:var(--or);">2</div><div class="seg" style="background:var(--or);">3</div><div class="seg" style="background:var(--or);">4</div><div class="seg" style="background:var(--or);">5</div><div class="seg" style="background:var(--or);">6</div><div class="seg" style="background:var(--or);">7</div><div class="seg" style="background:var(--or);">8</div><div class="seg e">9</div><div class="seg e">10</div><div class="seg e">11</div><div class="seg e">12</div></div></div>
+    <div class="bar"><div class="bar-lbl">³⁄₄ = ⁹⁄₁₂</div><div class="bar-track"><div class="seg" style="background:var(--tl);">1</div><div class="seg" style="background:var(--tl);">2</div><div class="seg" style="background:var(--tl);">3</div><div class="seg" style="background:var(--tl);">4</div><div class="seg" style="background:var(--tl);">5</div><div class="seg" style="background:var(--tl);">6</div><div class="seg" style="background:var(--tl);">7</div><div class="seg" style="background:var(--tl);">8</div><div class="seg" style="background:var(--tl);">9</div><div class="seg e">10</div><div class="seg e">11</div><div class="seg e">12</div></div></div>
+  </div>
+
+  <div class="card pu">
+    <h3>📋 การเรียงลำดับ</h3>
+    <p style="margin-bottom:14px;">เรียงจากน้อยไปมาก: ½, ⅓, ¾, ⅙</p>
+    <table class="tbl">
+      <tr><th>เศษส่วน</th><th>ค.ร.น.=6 → แปลง</th><th>ลำดับ</th></tr>
+      <tr><td>⅙</td><td style="font-weight:700;color:var(--pu);">¹⁄₆</td><td class="tok">1 (น้อยสุด)</td></tr>
+      <tr><td>⅓</td><td style="font-weight:700;color:var(--pu);">²⁄₆</td><td class="tok">2</td></tr>
+      <tr><td>½</td><td style="font-weight:700;color:var(--pu);">³⁄₆</td><td class="tok">3</td></tr>
+      <tr><td>¾</td><td style="font-weight:700;color:var(--pu);">⁴·⁵⁄₆</td><td class="tok">4 (มากสุด)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ ADD/SUB ══════════════ -->
+<div class="sec" id="sec-add">
+  <div class="sh"><h2>➕ การบวกและการลบเศษส่วน</h2><p>4 กรณี ครบถ้วน พร้อมตัวอย่างทีละขั้นตอน</p><div class="sh-line"></div></div>
+
+  <div class="fmla"><div class="ftit">กฎทอง</div><div class="feq">บวก/ลบได้ทันที เมื่อ <span class="te">ส่วนเท่ากัน</span> — ถ้าส่วนต่างกัน ต้อง <span class="or">หา ค.ร.น. ก่อน</span></div></div>
+
+  <div class="g2">
+    <div class="card gr">
+      <div class="bdg gr">กรณี 1</div>
+      <h3>บวก — ส่วนเท่ากัน</h3>
+      <div class="wex"><div class="wex-t">²⁄₉ + ⁵⁄₉</div></div>
+      <div class="step"><div class="snum">1</div><div class="sbody"><h4>บวกเฉพาะเศษ</h4><p>2+5=7</p></div></div>
+      <div class="step"><div class="snum">2</div><div class="sbody"><h4>ส่วนไม่เปลี่ยน</h4><p>ส่วน = 9</p></div></div>
+      <div class="opbox"><span class="f sm" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">2</span><span class="d">9</span></span><span class="op">+</span><span class="f sm" style="color:var(--gr);"><span class="n" style="border-color:var(--gr);">5</span><span class="d">9</span></span><span class="op">=</span><span class="f sm" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">7</span><span class="d">9</span></span></div>
+    </div>
+    <div class="card re">
+      <div class="bdg re">กรณี 2</div>
+      <h3>ลบ — ส่วนเท่ากัน</h3>
+      <div class="wex"><div class="wex-t">⁸⁄₁₁ − ³⁄₁₁</div></div>
+      <div class="step"><div class="snum" style="background:var(--re);">1</div><div class="sbody"><h4>ลบเฉพาะเศษ</h4><p>8−3=5</p></div></div>
+      <div class="step"><div class="snum" style="background:var(--re);">2</div><div class="sbody"><h4>ส่วนไม่เปลี่ยน</h4><p>ส่วน = 11</p></div></div>
+      <div class="opbox"><span class="f sm" style="color:var(--re);"><span class="n" style="border-color:var(--re);">8</span><span class="d">11</span></span><span class="op" style="color:var(--re);">−</span><span class="f sm" style="color:var(--re);"><span class="n" style="border-color:var(--re);">3</span><span class="d">11</span></span><span class="op" style="color:var(--re);">=</span><span class="f sm" style="color:var(--tl);"><span class="n" style="border-color:var(--tl);">5</span><span class="d">11</span></span></div>
+    </div>
+  </div>
+
+  <div class="card or">
+    <div class="bdg or">กรณี 3</div>
+    <h3>บวก — ส่วนต่างกัน</h3>
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง: ¹⁄₃ + ¼</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ค.ร.น. ของ 3 และ 4</h5><p>ค.ร.น. = 12</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>แปลง ¹⁄₃ → ⁴⁄₁₂</h5><p>12÷3=4 → 1×4=4</p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>แปลง ¼ → ³⁄₁₂</h5><p>12÷4=3 → 1×3=3</p></div></div>
+        <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>บวกเศษ</h5><p>4+3=7 → ⁷⁄₁₂</p></div></div>
+      </div>
+      <div class="ms-res">¹⁄₃ + ¼ = ⁷⁄₁₂</div>
+    </div>
+  </div>
+
+  <div class="card pu">
+    <div class="bdg pu">กรณี 4</div>
+    <h3>ลบ — ส่วนต่างกัน</h3>
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง: ¾ − ⅙</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หา ค.ร.น. ของ 4 และ 6</h5><p>ค.ร.น. = 12</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>แปลง ¾ → ⁹⁄₁₂</h5><p>12÷4=3 → 3×3=9</p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>แปลง ⅙ → ²⁄₁₂</h5><p>12÷6=2 → 1×2=2</p></div></div>
+        <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>ลบเศษ</h5><p>9−2=7 → ⁷⁄₁₂</p></div></div>
+      </div>
+      <div class="ms-res">¾ − ⅙ = ⁷⁄₁₂</div>
+    </div>
+  </div>
+
+  <div class="card tl">
+    <h3>🔢 บวก-ลบจำนวนคละ</h3>
+    <p style="margin-bottom:12px;">วิธีแนะนำ: แปลงเป็นเศษเกินก่อน</p>
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง: 1½ + 2⅓</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>แปลงเป็นเศษเกิน</h5><p>1½ = ³⁄₂, 2⅓ = ⁷⁄₃</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>หา ค.ร.น.=6 แล้วแปลง</h5><p>³⁄₂ = ⁹⁄₆, ⁷⁄₃ = ¹⁴⁄₆</p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>บวก</h5><p>9+14=23 → ²³⁄₆</p></div></div>
+        <div class="ms-row"><div class="ms-n">4</div><div class="ms-c"><h5>แปลงกลับ</h5><p>23÷6=3 เศษ5 → 3⁵⁄₆</p></div></div>
+      </div>
+      <div class="ms-res">1½ + 2⅓ = 3⁵⁄₆</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📋 สรุปกฎบวก-ลบ</h3>
+    <table class="tbl">
+      <tr><th>กรณี</th><th>วิธี</th><th>ตัวอย่าง</th><th>คำตอบ</th></tr>
+      <tr><td>ส่วนเท่า</td><td>บวก/ลบเฉพาะเศษ</td><td>²⁄₇ + ³⁄₇</td><td class="tok">⁵⁄₇</td></tr>
+      <tr><td>ส่วนต่าง</td><td>หา ค.ร.น. ก่อน</td><td>½ + ⅓</td><td class="tok">⁵⁄₆</td></tr>
+      <tr><td>จำนวนคละ</td><td>แปลงเป็นเศษเกิน</td><td>1¼ + 2⅓</td><td class="tok">3⁷⁄₁₂</td></tr>
+    </table>
+  </div>
+
+  <!-- ── REAL LIFE ADD/SUB ── -->
+  <div id="addLifeWrap"></div>
+</div>
+
+<!-- ══════════════ MUL/DIV ══════════════ -->
+<div class="sec" id="sec-mul">
+  <div class="sh"><h2>✖️ การคูณและการหารเศษส่วน</h2><p>ง่ายกว่าบวก-ลบ! ไม่ต้องทำส่วนให้เท่ากัน</p><div class="sh-line"></div></div>
+
+  <div class="g2">
+    <div class="card or">
+      <div class="bdg or">การคูณ</div>
+      <h3>✖️ คูณเศษส่วน</h3>
+      <div class="fmla" style="margin:12px 0;"><div class="ftit">กฎ</div><div class="feq"><span class="or">เศษ × เศษ</span> / <span class="te">ส่วน × ส่วน</span></div></div>
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง: ²⁄₅ × ³⁄₄</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>คูณเศษ</h5><p>2×3=6</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>คูณส่วน</h5><p>5×4=20</p></div></div>
+          <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>ทำอย่างต่ำ (ห.ร.ม.=2)</h5><p>⁶⁄₂₀ = ³⁄₁₀</p></div></div>
+        </div>
+        <div class="ms-res">²⁄₅ × ³⁄₄ = ³⁄₁₀</div>
+      </div>
+    </div>
+    <div class="card tl">
+      <div class="bdg tl">การหาร</div>
+      <h3>➗ หารเศษส่วน</h3>
+      <div class="fmla" style="margin:12px 0;background:linear-gradient(135deg,#134E4A,#0F766E);"><div class="ftit">กฎ</div><div class="feq" style="font-size:15px;">หาร = คูณด้วย <span class="or">ส่วนกลับ</span></div></div>
+      <div class="msbox">
+        <div class="mst">ตัวอย่าง: ¾ ÷ ⅔</div>
+        <div class="ms-steps">
+          <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>กลับตัวหาร</h5><p>⅔ กลับเป็น ³⁄₂</p></div></div>
+          <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>เปลี่ยน ÷ เป็น ×</h5><p>¾ × ³⁄₂</p></div></div>
+          <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>คูณ</h5><p>3×3=9, 4×2=8 → ⁹⁄₈ = 1⅛</p></div></div>
+        </div>
+        <div class="ms-res">¾ ÷ ⅔ = 1⅛</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcut: Cancel -->
+  <div class="card ye">
+    <h3>⚡ เทคนิค: การตัดออกก่อนคูณ</h3>
+    <p style="margin-bottom:14px;">ก่อนคูณ สามารถตัดตัวเลขที่หารร่วมกันได้ออกก่อน เพื่อให้คำนวณง่ายขึ้น</p>
+    <div class="info iye"><div class="ico">💡</div><div class="txt"><h4>ตัวอย่าง: ⅔ × ³⁄₄</h4>ก่อนคูณ → 3 (เศษของตัวแรก) ตัดกับ 3 (ส่วนของตัวหลัง) ออก → ⅔ × ³⁄₄ = ²⁄₁ × ¹⁄₄ = ²⁄₄ = ½</div></div>
+    <div class="msbox">
+      <div class="mst">ตัวอย่าง: ⁴⁄₉ × ³⁄₈</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>ตัด 4 กับ 8 (ห.ร.ม.=4)</h5><p>4÷4=1, 8÷4=2</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>ตัด 3 กับ 9 (ห.ร.ม.=3)</h5><p>3÷3=1, 9÷3=3</p></div></div>
+        <div class="ms-row"><div class="ms-n">3</div><div class="ms-c"><h5>คูณที่เหลือ</h5><p>¹⁄₃ × ¹⁄₂ = ¹⁄₆</p></div></div>
+      </div>
+      <div class="ms-res">⁴⁄₉ × ³⁄₈ = ¹⁄₆</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📋 สรุปสูตรทั้ง 4 การดำเนินการ</h3>
+    <table class="tbl">
+      <tr><th>การดำเนินการ</th><th>วิธี</th><th>ตัวอย่าง</th><th>คำตอบ</th></tr>
+      <tr><td>บวก (ส่วนเท่า)</td><td>บวกเฉพาะเศษ</td><td>²⁄₇ + ³⁄₇</td><td class="tok">⁵⁄₇</td></tr>
+      <tr><td>บวก (ส่วนต่าง)</td><td>หา ค.ร.น. ก่อน</td><td>½ + ⅓</td><td class="tok">⁵⁄₆</td></tr>
+      <tr><td>ลบ (ส่วนเท่า)</td><td>ลบเฉพาะเศษ</td><td>⁶⁄₇ − ²⁄₇</td><td class="tok">⁴⁄₇</td></tr>
+      <tr><td>ลบ (ส่วนต่าง)</td><td>หา ค.ร.น. ก่อน</td><td>¾ − ⅙</td><td class="tok">⁷⁄₁₂</td></tr>
+      <tr><td>คูณ</td><td>เศษ×เศษ, ส่วน×ส่วน</td><td>⅔ × ¾</td><td class="tok">½</td></tr>
+      <tr><td>หาร</td><td>กลับตัวหาร แล้วคูณ</td><td>⅔ ÷ ⁴⁄₅</td><td class="tok">⁵⁄₆</td></tr>
+    </table>
+  </div>
+
+  <!-- ── REAL LIFE MUL/DIV ── -->
+  <div id="mulLifeWrap"></div>
+</div>
+
+<!-- ══════════════ FRACTION OF NUMBER ══════════════ -->
+<div class="sec" id="sec-fofn">
+  <div class="sh"><h2>🍕 เศษส่วนของจำนวน</h2><p>หา "เศษส่วน" ของจำนวนใด ๆ ได้ทั้งหมด</p><div class="sh-line"></div></div>
+
+  <div class="card dk">
+    <h3>💡 หลักการ</h3>
+    <p style="font-size:15px;line-height:1.9;"><strong style="color:#2DD4BF;">เศษส่วน × จำนวน</strong> = ส่วนหนึ่งของจำนวนนั้น</p>
+    <div class="fmla" style="margin-top:16px;"><div class="ftit">สูตร</div><div class="feq"><span class="or">a/b</span> ของ <span class="te">N</span> = <span class="or">a</span> × <span class="te">N</span> ÷ <span class="or">b</span></div></div>
+  </div>
+
+  <div class="card or">
+    <h3>🍕 ตัวอย่างที่ 1 — ¾ ของ 20</h3>
+    <div class="msbox">
+      <div class="mst">วิธีทำทีละขั้น</div>
+      <div class="ms-steps">
+        <div class="ms-row"><div class="ms-n">1</div><div class="ms-c"><h5>หาร 20 ด้วย 4 (ส่วน)</h5><p>20 ÷ 4 = 5 (แต่ละส่วน = 5)</p></div></div>
+        <div class="ms-row"><div class="ms-n">2</div><div class="ms-c"><h5>คูณ 3 (เศษ)</h5><p>5 × 3 = 15</p></div></div>
+      </div>
+      <div class="ms-res">¾ ของ 20 = 15</div>
+    </div>
+    <!-- Visual -->
+    <div style="margin-top:14px;">
+      <p style="font-size:13px;color:var(--mu);margin-bottom:8px;">แสดงด้วยแถบ: แบ่ง 20 เป็น 4 ส่วน ๆ ละ 5 เอา 3 ส่วน</p>
+      <div class="bar-track" style="height:52px;">
+        <div class="seg" style="background:var(--or);flex:3;font-size:16px;">5+5+5=15</div>
+        <div class="seg e" style="flex:1;font-size:14px;">5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card gr">
+      <h3>🏃 ตัวอย่าง 2</h3>
+      <p style="margin-bottom:12px;">นักวิ่ง วิ่งได้ ⅖ ของ 30 กม.</p>
+      <div class="step"><div class="snum" style="background:var(--gr);">1</div><div class="sbody"><h4>30 ÷ 5 = 6</h4></div></div>
+      <div class="step"><div class="snum" style="background:var(--gr);">2</div><div class="sbody"><h4>6 × 2 = 12</h4></div></div>
+      <div class="opbox" style="background:var(--gr2);">⅖ ของ 30 = <span style="color:var(--gr);font-weight:700;font-size:20px;">12 กม.</span></div>
+    </div>
+    <div class="card bl">
+      <h3>💰 ตัวอย่าง 3</h3>
+      <p style="margin-bottom:12px;">ส่วนลด ⅓ ของ 240 บาท</p>
+      <div class="step"><div class="snum" style="background:var(--bl);">1</div><div class="sbody"><h4>240 ÷ 3 = 80</h4></div></div>
+      <div class="step"><div class="snum" style="background:var(--bl);">2</div><div class="sbody"><h4>80 × 1 = 80</h4></div></div>
+      <div class="opbox" style="background:var(--bl2);">⅓ ของ 240 = <span style="color:var(--bl);font-weight:700;font-size:20px;">80 บาท</span></div>
+    </div>
+  </div>
+
+  <div class="card pi">
+    <h3>🎂 ตัวอย่าง 4 — โจทย์ปัญหา</h3>
+    <p style="margin-bottom:14px;">เค้ก 1 ก้อน แบ่งให้เพื่อน ⅖ ส่วน ให้พี่ ¼ ส่วน เหลือกี่ส่วน?</p>
+    <div class="step"><div class="snum" style="background:var(--pi);">1</div><div class="sbody"><h4>รวมที่ให้ไป</h4><p>⅖ + ¼ = ⁸⁄₂₀ + ⁵⁄₂₀ = ¹³⁄₂₀</p></div></div>
+    <div class="step"><div class="snum" style="background:var(--pi);">2</div><div class="sbody"><h4>ลบออกจาก 1 (ทั้งหมด)</h4><p>²⁰⁄₂₀ − ¹³⁄₂₀ = ⁷⁄₂₀</p></div></div>
+    <div class="opbox" style="background:var(--pi2);">เหลือ = <span style="color:var(--pi);font-weight:700;font-size:20px;">⁷⁄₂₀ ส่วน</span></div>
+  </div>
+
+  <div class="card ye">
+    <h3>📊 ตารางการหา "เศษส่วนของจำนวน"</h3>
+    <table class="tbl">
+      <tr><th>เศษส่วน</th><th>ของจำนวน</th><th>คำนวณ</th><th>คำตอบ</th></tr>
+      <tr><td>½</td><td>18</td><td>18÷2×1</td><td class="tok">9</td></tr>
+      <tr><td>¼</td><td>36</td><td>36÷4×1</td><td class="tok">9</td></tr>
+      <tr><td>¾</td><td>24</td><td>24÷4×3</td><td class="tok">18</td></tr>
+      <tr><td>⅖</td><td>35</td><td>35÷5×2</td><td class="tok">14</td></tr>
+      <tr><td>⅗</td><td>40</td><td>40÷5×3</td><td class="tok">24</td></tr>
+      <tr><td>⅔</td><td>27</td><td>27÷3×2</td><td class="tok">18</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ NUMBER LINE ══════════════ -->
+<div class="sec" id="sec-numline">
+  <div class="sh"><h2>📏 เส้นจำนวนกับเศษส่วน</h2><p>แสดงตำแหน่งและเปรียบเทียบเศษส่วนบนเส้นจำนวน</p><div class="sh-line"></div></div>
+
+  <div class="card">
+    <h3>📍 เส้นจำนวน 0–1 แสดง ¼, ½, ¾</h3>
+    <div class="nl-wrap">
+      <div class="nl" style="height:70px;">
+        <div class="nl-track" style="top:32px;"></div>
+        <div class="nl-tick" style="left:24px;top:24px;"><div class="nl-dot" style="background:#374151;border-color:#374151;width:14px;height:14px;"></div><div class="nl-lbl" style="margin-top:18px;color:var(--ink);">0</div></div>
+        <div class="nl-tick bl" style="left:calc(24px + 25%);top:24px;"><div class="nl-dot" style="width:14px;height:14px;background:var(--bl);border-color:var(--bl);"></div><div class="nl-lbl" style="margin-top:18px;">¼</div></div>
+        <div class="nl-tick hi" style="left:calc(24px + 50%);top:24px;"><div class="nl-dot" style="width:16px;height:16px;background:var(--or);border-color:var(--or);"></div><div class="nl-lbl" style="margin-top:18px;font-weight:700;font-size:14px;">½</div></div>
+        <div class="nl-tick tl" style="left:calc(24px + 75%);top:24px;"><div class="nl-dot" style="width:14px;height:14px;background:var(--tl);border-color:var(--tl);"></div><div class="nl-lbl" style="margin-top:18px;">¾</div></div>
+        <div class="nl-tick" style="left:calc(24px + 100% - 24px);top:24px;"><div class="nl-dot" style="background:#374151;border-color:#374151;width:14px;height:14px;"></div><div class="nl-lbl" style="margin-top:18px;color:var(--ink);">1</div></div>
+      </div>
+    </div>
+    <div class="info itl"><div class="ico">💡</div><div class="txt"><h4>ข้อสังเกต</h4>เศษส่วนแท้ทุกตัวอยู่ระหว่าง 0 กับ 1 บนเส้นจำนวน</div></div>
+  </div>
+
+  <div class="card or">
+    <h3>📍 เส้นจำนวน 0–3 แสดงจำนวนคละ</h3>
+    <div class="nl-wrap">
+      <div class="nl" style="height:70px;">
+        <div class="nl-track" style="top:32px;"></div>
+        <div class="nl-tick" style="left:24px;top:24px;"><div class="nl-dot" style="width:13px;height:13px;background:#374151;border-color:#374151;"></div><div class="nl-lbl" style="margin-top:18px;color:var(--ink);">0</div></div>
+        <div class="nl-tick hi" style="left:calc(24px + 16.66%);top:24px;"><div class="nl-dot" style="width:13px;height:13px;background:var(--or);border-color:var(--or);"></div><div class="nl-lbl" style="margin-top:18px;">½</div></div>
+        <div class="nl-tick" style="left:calc(24px + 33.33%);top:24px;"><div class="nl-dot" style="width:13px;height:13px;background:#374151;border-color:#374151;"></div><div class="nl-lbl" style="margin-top:18px;color:var(--ink);">1</div></div>
+        <div class="nl-tick bl" style="left:calc(24px + 50%);top:24px;"><div class="nl-dot" style="width:13px;height:13px;background:var(--bl);border-color:var(--bl);"></div><div class="nl-lbl" style="margin-top:18px;">1½</div></div>
+        <div class="nl-tick" style="left:calc(24px + 66.66%);top:24px;"><div class="nl-dot" style="width:13px;height:13px;background:#374151;border-color:#374151;"></div><div class="nl-lbl" style="margin-top:18px;color:var(--ink);">2</div></div>
+        <div class="nl-tick tl" style="left:calc(24px + 83.33%);top:24px;"><div class="nl-dot" style="width:13px;height:13px;background:var(--tl);border-color:var(--tl);"></div><div class="nl-lbl" style="margin-top:18px;">2½</div></div>
+        <div class="nl-tick" style="left:calc(24px + 100% - 24px);top:24px;"><div class="nl-dot" style="width:13px;height:13px;background:#374151;border-color:#374151;"></div><div class="nl-lbl" style="margin-top:18px;color:var(--ink);">3</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 วิธีหาตำแหน่งบนเส้นจำนวน</h3>
+    <div class="step"><div class="snum">1</div><div class="sbody"><h4>ดูว่าอยู่ระหว่างจำนวนเต็มใด</h4><p>ถ้าเศษส่วนแท้ → ระหว่าง 0 กับ 1</p></div></div>
+    <div class="step"><div class="snum">2</div><div class="sbody"><h4>ดูว่าส่วนเป็นเท่าไร → แบ่งช่องนั้นกี่ส่วน</h4><p>ส่วน = 4 → แบ่ง 1 ช่องออกเป็น 4 ส่วน</p></div></div>
+    <div class="step"><div class="snum">3</div><div class="sbody"><h4>นับว่าเศษเป็นเท่าไร</h4><p>เศษ = 3 → นับไป 3 ส่วน = ¾</p></div></div>
+  </div>
+</div>
+
+<!-- ══════════════ BUILDER ══════════════ -->
+<div class="sec" id="sec-builder">
+  <div class="sh">
+    <h2>🎮 เล่นกับเศษส่วน</h2>
+    <p>3 กิจกรรม Interactive — สร้างเศษส่วน • แปลงเศษเกินเป็นจำนวนคละ • ชีวิตจริง</p>
+    <div class="sh-line"></div>
+  </div>
+
+  <!-- ── GAME TABS ── -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;">
+    <button id="gtab0" onclick="switchGame(0)" style="padding:10px 20px;border-radius:50px;border:2px solid var(--or);background:var(--or);color:#fff;font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">🔧 สร้างเศษส่วน</button>
+    <button id="gtab1" onclick="switchGame(1)" style="padding:10px 20px;border-radius:50px;border:2px solid var(--line);background:#fff;color:var(--mu);font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">🔄 แปลงเป็นจำนวนคละ</button>
+    <button id="gtab2" onclick="switchGame(2)" style="padding:10px 20px;border-radius:50px;border:2px solid var(--line);background:#fff;color:var(--mu);font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">🌍 ชีวิตจริง</button>
+  </div>
+
+  <!-- ── GAME 0: FRACTION BUILDER ── -->
+  <div id="game0">
+    <div class="card">
+      <h3>🔧 สร้างเศษส่วนของคุณเอง</h3>
+      <div class="bld-wrap">
+        <div>
+          <div style="margin-bottom:18px;">
+            <div class="slabel">เศษ <span id="bN">3</span></div>
+            <input type="range" id="bNs" min="1" max="12" value="3" oninput="upd()">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu);"><span>1</span><span>12</span></div>
+          </div>
+          <div>
+            <div class="slabel">ส่วน <span id="bD">4</span></div>
+            <input type="range" id="bDs" min="1" max="12" value="4" oninput="upd()">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu);"><span>1</span><span>12</span></div>
+          </div>
+          <div style="margin-top:16px;font-size:14px;font-family:'Mitr',sans-serif;line-height:1.9;" id="bInfo"></div>
+        </div>
+        <div class="blive">
+          <div style="display:inline-flex;flex-direction:column;align-items:center;font-family:'Mitr',sans-serif;font-weight:700;line-height:1;">
+            <div id="bLN" style="font-size:64px;color:var(--or);border-bottom:6px solid var(--or);padding:0 16px 10px;min-width:80px;text-align:center;">3</div>
+            <div id="bLD" style="font-size:64px;color:var(--bl);padding:10px 16px 0;min-width:80px;text-align:center;">4</div>
+          </div>
+          <p id="bRead" style="font-family:'Mitr',sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin-top:12px;">สามส่วนสี่</p>
+          <div id="bChip" class="btype-chip" style="background:var(--bl2);color:var(--bl);">เศษส่วนแท้</div>
+        </div>
+      </div>
+      <!-- Bar visual -->
+      <div style="margin-top:20px;">
+        <div style="font-size:13px;color:var(--mu);margin-bottom:6px;font-weight:600;">แสดงด้วยแถบ</div>
+        <div id="bBarWrap"></div>
+      </div>
+      <p id="bExtra" style="font-size:13.5px;color:var(--or);font-weight:600;margin-top:10px;font-family:'Mitr',sans-serif;"></p>
+    </div>
+  </div>
+
+  <!-- ── GAME 1: IMPROPER → MIXED CONVERTER ── -->
+  <div id="game1" style="display:none;">
+    <div class="card" style="border-color:var(--pu3);background:linear-gradient(135deg,#F5F3FF,#fff);">
+      <h3 style="color:var(--pu);">🔄 เศษเกิน → จำนวนคละ (Interactive)</h3>
+      <p style="margin-bottom:20px;color:var(--ink2);">เลื่อน Slider ตั้งค่าเศษส่วน แล้วดูภาพแสดงทีละขั้น พร้อมตรวจคำตอบได้เลย</p>
+
+      <!-- Sliders -->
+      <div style="background:#F5F3FF;border-radius:14px;padding:20px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div>
+            <div class="slabel" style="color:var(--pu);">เศษ (ต้องมากกว่าส่วน) <span id="cN">7</span></div>
+            <input type="range" id="cNs" min="2" max="20" value="7" oninput="updConv()">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu);"><span>2</span><span>20</span></div>
+          </div>
+          <div>
+            <div class="slabel" style="color:var(--pu);">ส่วน <span id="cD">3</span></div>
+            <input type="range" id="cDs" min="2" max="10" value="3" oninput="updConv()">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu);"><span>2</span><span>10</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Big fraction display -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin-bottom:24px;">
+        <div style="text-align:center;">
+          <div style="font-size:13px;color:var(--mu);margin-bottom:8px;font-weight:600;">เศษเกิน</div>
+          <div style="display:inline-flex;flex-direction:column;align-items:center;font-family:'Mitr',sans-serif;font-weight:700;">
+            <div id="cLN" style="font-size:72px;color:var(--pu);border-bottom:6px solid var(--pu);padding:0 18px 10px;min-width:90px;text-align:center;">7</div>
+            <div id="cLD" style="font-size:72px;color:var(--pu);padding:10px 18px 0;min-width:90px;text-align:center;">3</div>
+          </div>
+        </div>
+        <div style="font-size:42px;color:var(--mu);">→</div>
+        <div style="text-align:center;">
+          <div style="font-size:13px;color:var(--mu);margin-bottom:8px;font-weight:600;">จำนวนคละ</div>
+          <div id="cMixed" style="font-family:'Mitr',sans-serif;font-size:72px;font-weight:700;color:var(--or);">2⅓</div>
+        </div>
+      </div>
+
+      <!-- Step-by-step animation -->
+      <div style="background:#fff;border:2px solid var(--pu3);border-radius:14px;padding:20px;margin-bottom:20px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:var(--pu);margin-bottom:14px;">📐 วิธีคำนวณทีละขั้น</div>
+        <div id="cSteps" style="display:grid;gap:10px;"></div>
+      </div>
+
+      <!-- Pizza visual blocks for whole parts -->
+      <div style="background:#FFF7ED;border:2px solid var(--or3);border-radius:14px;padding:20px;margin-bottom:20px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:var(--or);margin-bottom:14px;">🍕 แสดงด้วยพิซซ่า</div>
+        <div id="cPizzas" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;"></div>
+        <p id="cPizzaNote" style="font-size:13.5px;color:var(--mu);margin-top:10px;font-family:'Mitr',sans-serif;"></p>
+      </div>
+
+      <!-- Bar blocks for whole + remainder -->
+      <div style="background:var(--bl2);border:2px solid var(--bl3);border-radius:14px;padding:20px;margin-bottom:20px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:var(--bl);margin-bottom:12px;">📊 แสดงด้วยแถบ</div>
+        <div id="cBars" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Interactive check -->
+      <div style="background:var(--gr2);border:2px solid var(--gr3);border-radius:14px;padding:20px;">
+        <div style="font-family:'Mitr',sans-serif;font-size:15px;font-weight:700;color:var(--gr);margin-bottom:14px;">✏️ ทดสอบตัวเอง — พิมพ์คำตอบ</div>
+        <p style="font-size:14px;color:var(--ink2);margin-bottom:12px;">เศษส่วน <span id="qFrac" style="font-weight:700;color:var(--pu);"></span> เป็นจำนวนคละเท่าใด? (เช่น 2 1/3)</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input id="cAns" placeholder="พิมพ์จำนวนคละ..." style="padding:10px 16px;border:2px solid var(--line);border-radius:10px;font-family:'Mitr',sans-serif;font-size:16px;outline:none;width:180px;transition:border-color .2s;" onfocus="this.style.borderColor='var(--pu)'" onblur="this.style.borderColor='var(--line)'" onkeydown="if(event.key==='Enter')checkConv()">
+          <button onclick="checkConv()" style="padding:10px 22px;background:var(--gr);color:#fff;border:none;border-radius:10px;font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;cursor:pointer;">ตรวจ ✓</button>
+          <button onclick="updConv()" style="padding:10px 18px;background:#F3F4F6;color:var(--ink2);border:none;border-radius:10px;font-family:'Mitr',sans-serif;font-size:15px;font-weight:600;cursor:pointer;">ดูเฉลย</button>
+        </div>
+        <div id="cFeedback" style="margin-top:12px;font-size:14px;font-family:'Mitr',sans-serif;display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GAME 2: REAL LIFE ── -->
+  <div id="game2" style="display:none;">
+    <div class="sh" style="margin-bottom:20px;">
+      <h3 style="font-size:20px;display:flex;align-items:center;gap:8px;">🌍 เศษส่วนในชีวิตจริง</h3>
+      <p style="color:var(--mu);">คลิกสถานการณ์เพื่อดูภาพและคำอธิบาย</p>
+    </div>
+
+    <!-- Scenario buttons -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px;">
+      <button class="sc-btn" id="sc0" onclick="showScene(0)">🍕 แบ่งพิซซ่า</button>
+      <button class="sc-btn" id="sc1" onclick="showScene(1)">💧 ถังน้ำ</button>
+      <button class="sc-btn" id="sc2" onclick="showScene(2)">🏃 วิ่งมาราธอน</button>
+      <button class="sc-btn" id="sc3" onclick="showScene(3)">🎂 ตัดเค้ก</button>
+      <button class="sc-btn" id="sc4" onclick="showScene(4)">⏰ เวลา</button>
+      <button class="sc-btn" id="sc5" onclick="showScene(5)">💰 เงิน</button>
+    </div>
+
+    <div id="sceneDisplay" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- scene styles moved to style.css -->
+
+<!-- ══════════════ PRACTICE ══════════════ -->
+<div class="sec" id="sec-practice">
+  <div class="sh"><h2>📝 ฝึกทำโจทย์</h2><p>โจทย์ชีวิตจริง + พิมพ์ตอบ + ลากวาง</p><div class="sh-line"></div></div>
+
+  <!-- Type-in section -->
+  <h3 style="font-family:'Mitr',sans-serif;font-size:18px;margin-bottom:14px;">✏️ ส่วนที่ 1 — คำนวณและพิมพ์คำตอบ</h3>
+  <div id="typeInContainer"></div>
+
+  <hr>
+
+  <!-- Drag-drop sort -->
+  <h3 style="font-family:'Mitr',sans-serif;font-size:18px;margin:18px 0 14px;">🎯 ส่วนที่ 2 — เรียงเศษส่วนจากน้อยไปมาก</h3>
+  <div class="card">
+    <h4 style="font-family:'Mitr',sans-serif;margin-bottom:12px;">ลากเศษส่วนด้านล่างไปเรียงในช่อง (จากน้อยไปมาก)</h4>
+    <div class="drag-wrap" id="dragPool"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center;">
+      <div style="font-family:'Mitr',sans-serif;font-size:13px;color:var(--mu);margin-bottom:4px;width:100%;">ช่องเรียงลำดับ (น้อย → มาก):</div>
+      <div class="drop-zone" id="dz0" style="flex:1;min-width:80px;" ondragover="dzOver(event,0)" ondrop="dzDrop(event,0)" ondragleave="dzLeave(0)"><span style="color:var(--mu);font-size:12px;">ที่ 1</span></div>
+      <div class="drop-zone" id="dz1" style="flex:1;min-width:80px;" ondragover="dzOver(event,1)" ondrop="dzDrop(event,1)" ondragleave="dzLeave(1)"><span style="color:var(--mu);font-size:12px;">ที่ 2</span></div>
+      <div class="drop-zone" id="dz2" style="flex:1;min-width:80px;" ondragover="dzOver(event,2)" ondrop="dzDrop(event,2)" ondragleave="dzLeave(2)"><span style="color:var(--mu);font-size:12px;">ที่ 3</span></div>
+      <div class="drop-zone" id="dz3" style="flex:1;min-width:80px;" ondragover="dzOver(event,3)" ondrop="dzDrop(event,3)" ondragleave="dzLeave(3)"><span style="color:var(--mu);font-size:12px;">ที่ 4</span></div>
+      <div class="drop-zone" id="dz4" style="flex:1;min-width:80px;" ondragover="dzOver(event,4)" ondrop="dzDrop(event,4)" ondragleave="dzLeave(4)"><span style="color:var(--mu);font-size:12px;">ที่ 5</span></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+      <button onclick="checkDrag()" style="padding:9px 22px;background:var(--or);color:#fff;border:none;border-radius:10px;font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">✅ ตรวจคำตอบ</button>
+      <button onclick="resetDrag()" style="padding:9px 22px;background:#F3F4F6;color:var(--ink2);border:none;border-radius:10px;font-family:'Mitr',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">🔄 รีเซ็ต</button>
+    </div>
+    <div id="dragResult" style="margin-top:12px;font-size:14px;font-family:'Mitr',sans-serif;"></div>
+  </div>
+
+  <hr>
+
+  <!-- Word problems -->
+  <h3 style="font-family:'Mitr',sans-serif;font-size:18px;margin:18px 0 14px;">🌟 ส่วนที่ 3 — โจทย์ปัญหา</h3>
+  <div id="wordProbContainer"></div>
+</div>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<div class="sec" id="sec-quiz">
+  <div class="sh"><h2>🏆 แบบทดสอบ — 20 ข้อ</h2><p>ครอบคลุมทุกหัวข้อ พร้อมเฉลยอธิบาย</p><div class="sh-line"></div></div>
+  <div id="quizWrap"></div>
+  <div class="scoreboard" id="score">
+    <p style="font-size:13px;opacity:.7;margin-bottom:4px;">คะแนนของคุณ</p>
+    <div class="score-big" id="sBig">0/20</div>
+    <h3 id="sTitle"></h3>
+    <p id="sMsg" style="font-size:15px;opacity:.9;"></p>
+    <button class="btn-reset" onclick="resetQuiz()">🔄 ทำใหม่</button>
+  </div>
+</div>
+
+<footer>📚 สื่อการสอนคณิตศาสตร์ ป.5 เรื่องเศษส่วน ฉบับสมบูรณ์สำหรับครู<br>ครอบคลุมตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน</footer>
+
+<!-- scroll polyfill moved to script.js -->
+
+<script src="script.js"></script>
+
+<script>
+/* ── Deep-link via ?tab=xxx ── */
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var tab = params.get('tab');
+  if (tab) {
+    var btn = document.querySelector('.tb[onclick*="\'' + tab + "\'"]');
+    if (btn) { btn.click(); }
+  }
+})();
+
+/* ── Service Worker ── */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js')
+      .then(function(r){ console.log('[SW] scope:', r.scope); })
+      .catch(function(e){ console.warn('[SW] failed:', e); });
+  });
+}
+
+</script>
+
+</body>
+</html>
